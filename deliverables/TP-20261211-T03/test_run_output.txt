@@ -1,0 +1,5 @@
+﻿[OK] Cleaned sample-messy-sales.csv -> cleaned-sales.csv
+     Reconciliation: input=65 | removed=5 | output=60
+     Empty values preserved: amount=16, customer=8
+[PASS] Standard-library verification passed: 60 unique rows, valid ISO dates & 2-decimal amounts.
+[INFO] Optional pandas check skipped (TypeError); strict RFC-4180 UTF-8 CSV verified.

@@ -1,0 +1,61 @@
+order_id,date,city,amount,customer
+ORD-1000,2026-11-01,Shanghai,300.00,
+ORD-1001,2026-11-03,Shenzhen,80.00,Li Na
+ORD-1002,2026-11-01,Shanghai,,Li Na
+ORD-1003,2026-11-15,Hangzhou,398.00,Li Na
+ORD-1004,2026-11-07,Hangzhou,417.00,Liu Yang
+ORD-1005,2026-11-02,Guangzhou,599.00,Liu Yang
+ORD-1006,2026-11-21,Beijing,641.00,Zhang Wei
+ORD-1007,2026-11-08,Hangzhou,439.00,Chen Jie
+ORD-1008,2026-11-21,Beijing,736.00,
+ORD-1009,2026-11-03,Hangzhou,796.00,Chen Jie
+ORD-1010,2026-11-21,Shanghai,751.00,Li Na
+ORD-1011,2026-11-02,Shenzhen,266.00,Li Na
+ORD-1012,2026-11-13,Guangzhou,321.00,
+ORD-1013,2026-11-09,Shenzhen,458.00,Li Na
+ORD-1014,2026-11-17,Hangzhou,,Liu Yang
+ORD-1015,2026-11-13,Guangzhou,591.00,
+ORD-1016,2026-11-22,Shanghai,837.00,Wang Fang
+ORD-1017,2026-11-14,Shanghai,562.00,
+ORD-1018,2026-11-21,Shanghai,432.00,Liu Yang
+ORD-1019,2026-11-01,Beijing,164.00,Wang Fang
+ORD-1020,2026-11-08,Hangzhou,137.00,Liu Yang
+ORD-1021,2026-11-05,Guangzhou,,Li Na
+ORD-1022,2026-11-24,Shanghai,458.00,Chen Jie
+ORD-1023,2026-11-17,Shanghai,396.00,Liu Yang
+ORD-1024,2026-11-03,Hangzhou,82.00,Zhang Wei
+ORD-1025,2026-11-09,Guangzhou,,Li Na
+ORD-1026,2026-11-16,Shanghai,,Wang Fang
+ORD-1027,2026-11-15,Hangzhou,739.00,Zhang Wei
+ORD-1028,2026-11-13,Shanghai,,Li Na
+ORD-1029,2026-11-06,Shanghai,127.00,Zhang Wei
+ORD-1030,2026-11-21,Hangzhou,,Chen Jie
+ORD-1031,2026-11-07,Hangzhou,,Wang Fang
+ORD-1032,2026-11-26,Shenzhen,,Li Na
+ORD-1033,2026-11-07,Hangzhou,815.00,Liu Yang
+ORD-1034,2026-11-28,Hangzhou,570.00,Zhang Wei
+ORD-1035,2026-11-20,Shenzhen,172.00,Liu Yang
+ORD-1036,2026-11-22,Beijing,735.00,Li Na
+ORD-1037,2026-11-05,Shanghai,518.00,Zhang Wei
+ORD-1038,2026-11-15,Hangzhou,568.00,Li Na
+ORD-1039,2026-11-03,Shanghai,606.00,Liu Yang
+ORD-1040,2026-11-26,Shanghai,187.00,Zhang Wei
+ORD-1041,2026-11-04,Shanghai,265.00,Li Na
+ORD-1042,2026-11-21,Guangzhou,,Wang Fang
+ORD-1043,2026-11-02,Shanghai,,Liu Yang
+ORD-1044,2026-11-03,Hangzhou,86.00,Chen Jie
+ORD-1045,2026-11-02,Hangzhou,265.00,
+ORD-1046,2026-11-25,Shenzhen,817.00,Li Na
+ORD-1047,2026-11-26,Hangzhou,,
+ORD-1048,2026-11-28,Shanghai,213.00,Chen Jie
+ORD-1049,2026-11-02,Shanghai,521.00,Wang Fang
+ORD-1050,2026-11-27,Shanghai,,Wang Fang
+ORD-1051,2026-11-28,Beijing,459.00,Zhang Wei
+ORD-1052,2026-11-06,Shanghai,,Wang Fang
+ORD-1053,2026-11-26,Hangzhou,244.00,Zhang Wei
+ORD-1054,2026-11-01,Shanghai,121.00,Liu Yang
+ORD-1055,2026-11-11,Shanghai,,Wang Fang
+ORD-1056,2026-11-10,Hangzhou,,
+ORD-1057,2026-11-20,Shanghai,50.00,Wang Fang
+ORD-1058,2026-11-26,Beijing,502.00,Liu Yang
+ORD-1059,2026-11-26,Hangzhou,340.00,Zhang Wei
