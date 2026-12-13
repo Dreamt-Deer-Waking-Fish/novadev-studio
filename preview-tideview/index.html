@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TideView vs TradingView (2026) — AI-Native Chart Agent, Pine Scripts &amp; Bar Replay</title>
+  <meta name="description" content="Side-by-side 2026 comparison of TideView vs TradingView: chart-native AI Chart Agent, Pine-compatible backtesting, bar replay, and transparent $19-$59/mo pricing. Pure charting &amp; research only." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TideView vs TradingView (2026) — AI-Native Chart Workspace Comparison" />
+  <meta property="og:description" content="Compare TideView's chart-native AI Agent, Pine-compatible scripting, and $19-$59/mo plans against TradingView. Plus a 30-day EN SEO/GEO growth blueprint." />
+  <meta property="og:image" content="https://dreamt-deer-waking-fish.github.io/novadev-studio/preview-tideview/assets/og-tideview-vs-tradingview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Does TideView support Pine-compatible trading scripts and backtesting?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. TideView includes a Pine-compatible scripting engine, backtesting workspace, and bar-by-bar replay across stocks, futures, FX, and crypto."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does TideView's Chart Agent give buy or sell trading advice?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. TideView is strictly a charting and technical research workspace. Chart Agent explains chart structure, key levels, evidence and counter-evidence, and never provides buy/sell recommendations or return guarantees."
+        }
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #050b14; --surface: #0c1626; --surface2: #111f35; --border: rgba(56,189,248,0.18);
+      --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --green: #34d399; --amber: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    .preview-bar {
+      position: sticky; top: 0; z-index: 50;
+      background: linear-gradient(90deg, #0b1e36, #0f2947);
+      border-bottom: 1px solid rgba(56,189,248,0.35);
+      padding: 10px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px;
+    }
+    .preview-bar .badge { background: rgba(56,189,248,0.18); color: #7dd3fc; padding: 3px 10px; border-radius: 999px; font-weight: 700; margin-right: 8px; }
+    .preview-cta { background: #38bdf8; color: #041220; font-weight: 800; padding: 7px 16px; border-radius: 8px; transition: opacity .15s; }
+    .preview-cta:hover { opacity: .9; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+    .tabs { display: flex; gap: 10px; justify-content: center; margin: 28px 0 12px; flex-wrap: wrap; }
+    .tab-btn {
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      padding: 10px 20px; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 14px; transition: all .15s;
+    }
+    .tab-btn.active { background: rgba(56,189,248,0.16); color: #fff; border-color: var(--accent); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .hero { padding: 48px 0 40px; text-align: center; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(56,189,248,0.12); border: 1px solid var(--border); color: #7dd3fc; font-size: 13px; font-weight: 700; margin-bottom: 18px; }
+    h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.12; font-weight: 900; letter-spacing: -1px; margin-bottom: 16px; }
+    h1 span { color: var(--accent); }
+    .sub { font-size: 18px; color: var(--muted); max-width: 720px; margin: 0 auto 28px; }
+    .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; }
+    .btn-primary { background: linear-gradient(135deg, #0ea5e9, #38bdf8); color: #041220; font-weight: 800; padding: 13px 26px; border-radius: 10px; font-size: 15px; }
+    .btn-ghost { background: var(--surface); border: 1px solid var(--border); color: var(--text); font-weight: 700; padding: 13px 24px; border-radius: 10px; font-size: 15px; }
+    .compliance { font-size: 12.5px; color: #64748b; }
+    .section { padding: 36px 0; }
+    .section-title { font-size: 26px; font-weight: 800; margin-bottom: 8px; }
+    .section-sub { color: var(--muted); font-size: 15px; margin-bottom: 22px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+    th, td { text-align: left; padding: 14px 16px; border-bottom: 1px solid rgba(148,163,184,0.12); }
+    th { color: #94a3b8; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.6px; }
+    td.hi { color: #e0f2fe; font-weight: 600; background: rgba(56,189,248,0.06); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .calc-controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    .chip { padding: 9px 16px; border-radius: 999px; background: var(--surface2); border: 1px solid var(--border); color: var(--muted); cursor: pointer; font-weight: 700; font-size: 13.5px; }
+    .chip.active { background: rgba(56,189,248,0.2); border-color: var(--accent); color: #fff; }
+    .stat-box { background: var(--surface2); border: 1px solid rgba(148,163,184,0.15); border-radius: 12px; padding: 18px; }
+    .stat-label { font-size: 12.5px; color: var(--muted); margin-bottom: 6px; }
+    .stat-val { font-size: 28px; font-weight: 900; color: var(--green); }
+    .blueprint-week { border-left: 3px solid var(--accent); padding-left: 16px; margin-bottom: 18px; }
+    .blueprint-week h4 { font-size: 16px; color: #7dd3fc; margin-bottom: 6px; }
+    .blueprint-week ul { padding-left: 18px; color: #cbd5e1; font-size: 14px; }
+    .og-img { width: 100%; border-radius: 14px; border: 1px solid var(--border); display: block; margin-top: 12px; }
+    footer { padding: 36px 0 48px; text-align: center; color: #64748b; font-size: 13px; border-top: 1px solid rgba(148,163,184,0.12); margin-top: 32px; }
+    @media (max-width: 680px) { th, td { padding: 10px 8px; font-size: 13px; } }
+  </style>
+</head>
+<body>
+  <div class="preview-bar">
+    <div><span class="badge">DEMO-FIRST PREVIEW</span> 为 <strong>TideView (tideview.ai)</strong> 定制的英文 SEO/GEO 竞品对比着陆页 + 30 天海外增长首周启动方案</div>
+    <a class="preview-cta" href="https://xiaostarfire.com/creators/novadev-studio/products/custom-tideview-growth-kit/" target="_blank" rel="noopener">获取完整落地源码 + 7 天增长启动包 (¥500) →</a>
+  </div>
+
+  <div class="container">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('landing', this)">① Live EN SEO Comparison Page (Drop-In Ready)</button>
+      <button class="tab-btn" onclick="switchTab('blueprint', this)">② 30-Day Overseas Growth Blueprint (CN/EN 交付大纲)</button>
+    </div>
+
+    <!-- TAB 1: LIVE EN SEO COMPARISON LANDING PAGE -->
+    <div id="tab-landing" class="panel active">
+      <section class="hero">
+        <div class="pill">● 2026 TECHNICAL WORKSPACE COMPARISON · STOCKS · FUTURES · FX · CRYPTO</div>
+        <h1>TideView <span>vs</span> TradingView:<br/>Chart-Native AI Research Without the Bloat</h1>
+        <p class="sub">
+          Compare an AI-native charting workspace (context-aware Chart Agent, Pine-compatible scripting, bar-by-bar replay, and $19–$59/mo plans) against legacy chart platforms.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="https://tideview.ai" target="_blank" rel="noopener">Try TideView Free →</a>
+          <a class="btn-ghost" href="#estimator">Estimate Workflow Savings</a>
+        </div>
+        <p class="compliance">Compliance notice: TideView is a charting, scripting, and historical replay workspace only. It never issues buy/sell advice or return guarantees.</p>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Feature-by-Feature Comparison (2026)</h2>
+        <p class="section-sub">Engineered for high-intent search queries ("TradingView alternative with AI", "Pine script AI assistant", "bar replay charting software").</p>
+        <div class="card" style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>TideView (tideview.ai)</th>
+                <th>Legacy Charting Suite (e.g., TradingView)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>AI Chart Context</strong></td>
+                <td class="hi">Native Chart Agent reads active candles, overlays indicators, states structure &amp; invalidation levels</td>
+                <td>No native live-chart agent; traders manually copy screenshots into external chatbots</td>
+              </tr>
+              <tr>
+                <td><strong>Scripting &amp; Migration</strong></td>
+                <td class="hi">Pine-compatible scripting + AI drafts, debugs &amp; refines custom indicators directly in workspace</td>
+                <td>Pine Script editor requires manual coding or third-party AI copy-paste loop</td>
+              </tr>
+              <tr>
+                <td><strong>Backtesting &amp; Bar Replay</strong></td>
+                <td class="hi">Integrated bar-by-bar blind replay &amp; post-session review built into core tiers</td>
+                <td>Deep replay &amp; intraday bar replay often gated to higher subscription tiers</td>
+              </tr>
+              <tr>
+                <td><strong>Global Localization</strong></td>
+                <td class="hi">Native EN / 繁中 / 简中 / JA / KO on Web + Desktop apps (50,000+ validated users on domestic sibling)</td>
+                <td>Broad localization; heavier web footprint with frequent upsell banners</td>
+              </tr>
+              <tr>
+                <td><strong>Pricing Structure</strong></td>
+                <td class="hi">Transparent $19–$59/mo + flexible AI credit packs (start free)</td>
+                <td>Multi-tier subscriptions + add-on market data packages</td>
+              </tr>
+              <tr>
+                <td><strong>Compliance Stance</strong></td>
+                <td class="hi">Strictly research-only: shows evidence &amp; counter-evidence, zero trade signals</td>
+                <td>User community ideas include mixed unverified trade calls</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="estimator" class="section">
+        <h2 class="section-title">Interactive Trader Workflow &amp; Time-Saved Estimator</h2>
+        <p class="section-sub">Select your trading workflow below to preview how TideView's Chart Agent + Pine scripting compresses research time.</p>
+        <div class="card">
+          <div class="calc-controls" id="profile-chips">
+            <button class="chip active" onclick="setProfile('pine', this)">Pine Indicator Builder</button>
+            <button class="chip" onclick="setProfile('swing', this)">Multi-Timeframe Swing Researcher</button>
+            <button class="chip" onclick="setProfile('replay', this)">Bar-Replay Drill Learner</button>
+            <button class="chip" onclick="setProfile('crypto', this)">24/7 Global FX &amp; Crypto Analyst</button>
+          </div>
+          <div class="grid-3">
+            <div class="stat-box">
+              <div class="stat-label">Estimated Weekly Research Time Saved</div>
+              <div class="stat-val" id="est-hours">5.5 hrs / wk</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Recommended TideView Tier</div>
+              <div class="stat-val" style="color:#38bdf8;" id="est-tier">$29 / mo</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Core Differentiator Unlocked</div>
+              <div style="font-size:15px;font-weight:700;color:#f8fafc;margin-top:6px;" id="est-hook">Natural-language Pine drafting + 1-click chart overlay</div>
+            </div>
+          </div>
+          <p id="est-note" style="margin-top:16px;font-size:14px;color:#cbd5e1;"></p>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">Included Studio-Grade Social OG Card (1200×630 PNG)</h2>
+        <p class="section-sub">Ready for `/en/compare/tradingview/` so X, Reddit, Hacker News, and Discord shares pull a high-CTR technical preview card.</p>
+        <div class="card">
+          <img class="og-img" src="assets/og-tideview-vs-tradingview.png" alt="TideView vs TradingView 1200x630 OG Preview" />
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 2: 30-DAY OVERSEAS GROWTH BLUEPRINT -->
+    <div id="tab-blueprint" class="panel">
+      <section class="section">
+        <h2 class="section-title">TideView 国际版：30 天冷启动海外增长执行蓝图（纯技术合规路线）</h2>
+        <p class="section-sub">围绕 V2EX #1262864 需求设计：严守「纯图表分析工具，不喊单、不给买卖建议」底线，以高意图 SEO/GEO 对比页 + Pine 脚本开发者社区 + 中腰部交易工具 YouTuber 联盟三线推进。</p>
+        <div class="card" style="margin-bottom:20px;">
+          <div class="blueprint-week">
+            <h4>Week 1（已可在 7 天 ¥500 试跑冲刺内交付）：高意图 SEO/GEO 落地矩阵</h4>
+            <ul>
+              <li>上线 3 个高转化英文落地页：<code>/compare/tradingview/</code>（即 Tab 1 现货）、<code>/features/pine-script-ai/</code>、<code>/features/bar-replay-practice/</code>，全部内置 JSON-LD FAQ + SoftwareApplication 结构化数据（覆盖 Google + Perplexity/ChatGPT GEO 检索）。</li>
+              <li>补全 <code>llms.txt</code> 与英文技术文档索引，让海外 AI 搜索推荐 "TradingView alternative with AI chart agent" 时优先引用 TideView。</li>
+            </ul>
+          </div>
+          <div class="blueprint-week">
+            <h4>Week 2：GitHub + Dev.to + Reddit 量化/指标开发者自然引流</h4>
+            <ul>
+              <li>开源 1 个免费 <strong>Pine-to-TideView Indicator Starter Pack</strong>（15 个经典开源技术指标如 VWAP/ATR/Supertrend + 零依赖回测说明），同步发布英文深度教程到 Dev.to / Medium / r/algotrading / r/pinescript（纯技术教学，零硬广，符合版规）。</li>
+            </ul>
+          </div>
+          <div class="blueprint-week">
+            <h4>Week 3–4：海外中腰部 YouTube / X 创作者联盟（20% 持续分成机制）</h4>
+            <ul>
+              <li>定向建联 30 位 5k–80k 订阅的英文 Pine Script / Bar Replay / 股票复盘工具博主（非喊单类），提供免费 Pro 账号 + 专属 20% 持续联盟链接 + 定制评测脚本包。</li>
+            </ul>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="margin-bottom:10px;color:#38bdf8;">¥500 试跑冲刺交付物（7 天验证期）</h3>
+            <ul style="padding-left:18px;color:#cbd5e1;font-size:14.5px;line-height:1.8;">
+              <li>本对比页完整无水印源码（含 JSON-LD &amp; 1200×630 OG 图）</li>
+              <li>额外 2 篇英文高意图 SEO/GEO 长文（Pine Script AI &amp; Bar Replay 指南）</li>
+              <li><code>llms.txt</code> 完整 GEO 配置文件（可直接部署至根目录）</li>
+              <li>15 位已筛选英文交易工具/Pine 脚本博主建联名单 + 个性化英文开发信模板</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 style="margin-bottom:10px;color:#34d399;">为什么先跑 7 天小额验收单？</h3>
+            <p style="font-size:14.5px;color:#cbd5e1;line-height:1.8;">
+              无需一上来就签 $500/月长期绑定——先通过小星火 ¥500（微信/支付宝即买即下，含 7 天交付与 1 次全套微调）验证英文 SEO/GEO 内容质量与执行力；满意后再转 $500/月 + 20% 分成长期合作。
+            </p>
+            <div style="margin-top:16px;">
+              <a class="preview-cta" href="https://xiaostarfire.com/creators/novadev-studio/products/custom-tideview-growth-kit/" target="_blank" rel="noopener">立即获取 ¥500 源码 + 7 天增长启动包 →</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    Demo-First Prototype prepared exclusively for TideView (tideview.ai) · NovaDev Studio · Contact: novadev.works@tutamail.com
+  </footer>
+
+  <script>
+    const PROFILES = {
+      pine: {
+        hours: "5.5 hrs / wk", tier: "$19–$29 / mo",
+        hook: "Natural-language Pine drafting + 1-click chart overlay",
+        note: "Eliminates external ChatGPT copy-paste loops when prototyping VWAP, volatility bands, and multi-timeframe custom indicators."
+      },
+      swing: {
+        hours: "4.0 hrs / wk", tier: "$19 / mo",
+        hook: "Automated multi-timeframe structure & invalidation notes",
+        note: "Chart Agent summarizes higher-timeframe key levels plus counter-evidence directly on the active chart without giving buy/sell calls."
+      },
+      replay: {
+        hours: "6.0 hrs / wk", tier: "$29 / mo",
+        hook: "Unlimited bar-by-bar blind replay + AI post-session debrief",
+        note: "Accelerates pattern recognition drills across historical US equities, HK stocks, and crypto candles with objective post-session logs."
+      },
+      crypto: {
+        hours: "7.5 hrs / wk", tier: "$59 / mo",
+        hook: "Multi-market workspace + higher AI credit pool for deep reviews",
+        note: "Built for active analysts reviewing dozens of FX, futures, and crypto pairs across 5 native languages on web & desktop."
+      }
+    };
+    function setProfile(key, el) {
+      document.querySelectorAll('#profile-chips .chip').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      const p = PROFILES[key];
+      document.getElementById('est-hours').textContent = p.hours;
+      document.getElementById('est-tier').textContent = p.tier;
+      document.getElementById('est-hook').textContent = p.hook;
+      document.getElementById('est-note').textContent = p.note;
+    }
+    setProfile('pine', document.querySelector('#profile-chips .chip'));
+    function switchTab(id, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-' + id).classList.add('active');
+    }
+  </script>
+</body>
+</html>

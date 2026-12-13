@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Study Notes Generator — PNG OG 修复 + 期末周中文落地页与闪卡体验预览</title>
+  <meta name="description" content="为 aistudynotesgenerator.online 修复社交爬虫无法识别的 og-image.svg，并补齐期末复习周中文高转化落地页与可导出闪卡互动模块。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AI Study Notes Generator — 丢进讲义或 PDF，30 秒生成考点笔记与刷题闪卡" />
+  <meta property="og:description" content="浏览器本地提取 PDF 文字（最大 10 MB），一键输出学习笔记、记忆闪卡、模拟练习题并导出 Markdown。" />
+  <meta property="og:image" content="https://dreamt-deer-waking-fish.github.io/novadev-studio/preview-aistudynotes/assets/og-zh-1200x630.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root { --bg: #f8fafc; --surface: #ffffff; --ink: #0f172a; --muted: #475569; --indigo: #4f46e5; --border: #e2e8f0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    .preview-bar {
+      position: sticky; top: 0; z-index: 50; background: #1e1b4b; color: #e0e7ff;
+      padding: 10px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px;
+    }
+    .preview-bar .badge { background: rgba(129,140,248,0.28); color: #c7d2fe; padding: 3px 10px; border-radius: 999px; font-weight: 800; margin-right: 8px; }
+    .cta-btn { background: #818cf8; color: #1e1b4b; font-weight: 800; padding: 8px 16px; border-radius: 8px; display: inline-block; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+    .nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 18px; }
+    .sn { width: 34px; height: 34px; border-radius: 9px; background: var(--indigo); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 900; }
+    .hero { text-align: center; padding: 26px 0 36px; }
+    .pill { display: inline-block; padding: 6px 14px; border-radius: 999px; background: #eef2ff; color: #3730a3; font-size: 13px; font-weight: 800; margin-bottom: 16px; border: 1px solid #c7d2fe; }
+    h1 { font-size: clamp(30px, 4.8vw, 48px); line-height: 1.18; font-weight: 900; margin-bottom: 14px; }
+    h1 span { color: var(--indigo); }
+    .sub { max-width: 720px; margin: 0 auto 24px; color: var(--muted); font-size: 17px; }
+    .trust-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 24px; }
+    .trust-pill { background: #fff; border: 1px solid var(--border); padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #334155; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 26px; box-shadow: 0 10px 30px rgba(15,23,42,0.05); margin-bottom: 24px; }
+    .diag-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; margin-top: 16px; }
+    .diag-bad { background: #fef2f2; border: 1px solid #fecaca; border-radius: 14px; padding: 18px; }
+    .diag-good { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 14px; padding: 18px; }
+    .img-full { width: 100%; border-radius: 12px; border: 1px solid var(--border); display: block; margin-top: 12px; }
+    textarea { width: 100%; min-height: 110px; border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px; font-family: inherit; font-size: 14.5px; resize: vertical; }
+    .btn-indigo { background: var(--indigo); color: #fff; border: none; padding: 11px 22px; border-radius: 10px; font-weight: 800; font-size: 14.5px; cursor: pointer; }
+    .btn-outline { background: #fff; color: var(--indigo); border: 1.5px solid var(--indigo); padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 14px; cursor: pointer; }
+    .flashcard {
+      background: linear-gradient(135deg, #312e81, #4f46e5); color: #fff; border-radius: 16px; padding: 26px;
+      cursor: pointer; min-height: 170px; display: flex; flex-direction: column; justify-content: space-between; margin-top: 16px;
+    }
+    footer { padding: 34px 0 46px; text-align: center; color: #64748b; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="preview-bar">
+    <div><span class="badge">LIVE 升级预览</span> 为 <strong>AI Study Notes Generator</strong> 修复 <code>og-image.svg</code> 社交裂图 + 期末周 <code>/zh/</code> 中文转化首屏</div>
+    <a class="cta-btn" href="https://xiaostarfire.com/creators/novadev-studio/products/custom-aistudynotes-zh-kit/" target="_blank" rel="noopener">获取完整中英 PNG OG + /zh/ 源码包 (¥199) →</a>
+  </div>
+
+  <div class="container">
+    <div class="nav">
+      <div class="brand"><div class="sn">SN</div>AI Study Notes Generator <span style="font-size:12px;color:#4f46e5;background:#eef2ff;padding:2px 8px;border-radius:6px;">中文期末版预览</span></div>
+      <a class="btn-indigo" href="https://aistudynotesgenerator.online/" target="_blank" rel="noopener">打开原站免费试用 →</a>
+    </div>
+
+    <section class="hero">
+      <div class="pill">🎓 2026 期末复习周 / 考研冲刺 · 无需重型笔记软件</div>
+      <h1>丢进课程讲义或 PDF，<br/><span>30 秒生成考点笔记、闪卡与练习题</span></h1>
+      <p class="sub">
+        直接在浏览器本地提取可选中文字的 PDF（最大 10 MB），快速提炼核心摘要、章节提纲、必背术语与带解析测验题，一键复制或导出 Markdown。
+      </p>
+      <div class="trust-row">
+        <span class="trust-pill">✓ 浏览器本地提取 PDF 文字（最大 10 MB）</span>
+        <span class="trust-pill">✓ 每个登录账号享 3 次免费生成</span>
+        <span class="trust-pill">✓ 笔记 / 闪卡 / 练习题 / 复习清单四合一</span>
+        <span class="trust-pill">✓ 一键导出标准 Markdown</span>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE FLASHCARD + PNG DOWNLOAD DEMO -->
+    <section class="card">
+      <h2 style="font-size:22px;font-weight:900;margin-bottom:6px;">互动体验模块：期末速记闪卡 &amp; 一键生成朋友圈/小红书打卡图</h2>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:14px;">粘贴任意一段课堂笔记或英文讲义（支持直接用下方示例），本地即刻切分考点闪卡，并可一键导出分享 PNG 卡片为站点带回自然流量。</p>
+      <textarea id="study-input">Scaled Dot-Product Attention 通过除以 √d_k 来防止点积过大导致 Softmax 进入梯度饱和区。
+Layer Normalization 在每个样本的特征维度上做归一化，相比 BatchNorm 更适合变长序列和 Transformer 架构。
+残差连接（Residual Connection）让梯度可以直接沿恒等映射反向传播，有效缓解深层网络退化问题。</textarea>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;">
+        <button class="btn-indigo" onclick="buildCards()">⚡ 生成互动记忆闪卡</button>
+        <button class="btn-outline" onclick="downloadCardPng()">🖼️ 导出当前考点 PNG 打卡图</button>
+      </div>
+      <div class="flashcard" id="fc-box" onclick="flipCard()">
+        <div style="display:flex;justify-content:space-between;font-size:12.5px;opacity:.85;">
+          <span id="fc-idx">FLASHCARD 1 / 3 · 点击卡片翻转查看解析</span>
+          <span>aistudynotesgenerator.online</span>
+        </div>
+        <div id="fc-body" style="font-size:20px;font-weight:800;margin:16px 0;"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span id="fc-side" style="font-size:12.5px;background:rgba(255,255,255,0.18);padding:4px 10px;border-radius:999px;">考点提问面</span>
+          <div onclick="event.stopPropagation()">
+            <button onclick="stepCard(-1)" style="background:rgba(255,255,255,0.2);color:#fff;border:none;padding:6px 12px;border-radius:8px;cursor:pointer;font-weight:700;">← 上一张</button>
+            <button onclick="stepCard(1)" style="background:#fff;color:#312e81;border:none;padding:6px 12px;border-radius:8px;cursor:pointer;font-weight:800;margin-left:6px;">下一张 →</button>
+          </div>
+        </div>
+      </div>
+      <canvas id="share-canvas" width="900" height="520" style="display:none;"></canvas>
+    </section>
+
+    <!-- VERIFIED OG DIAGNOSTIC -->
+    <section class="card">
+      <h2 style="font-size:22px;font-weight:900;margin-bottom:6px;">关键技术修复：用栅格 PNG 替换现有 <code>og-image.svg</code></h2>
+      <p style="color:var(--muted);font-size:14.5px;">
+        实测 <code>aistudynotesgenerator.online</code> 当前配置的 <code>og:image</code> 为 <code>/og-image.svg</code>。微信、X (Twitter)、Facebook、Telegram 与 Discord 的分享爬虫均<strong>不支持 SVG 格式的 OG 图</strong>，直接导致社交卡片空白。以下双语 1200×630 PNG 与 3:4 小红书海报已全部生成就绪：
+      </p>
+      <div class="diag-grid">
+        <div class="diag-bad">
+          <strong style="color:#b91c1c;">✗ 修复前（线上实测）</strong>
+          <p style="font-size:13.5px;color:#7f1d1d;margin-top:6px;"><code>og:image = https://aistudynotesgenerator.online/og-image.svg</code><br/>在微信/X/Discord 分享时无法渲染缩略图，白白流失 `ruanyf/weekly` 读者二次转发点击。</p>
+        </div>
+        <div class="diag-good">
+          <strong style="color:#15803d;">✓ 修复后（即刻可替换 PNG）</strong>
+          <p style="font-size:13.5px;color:#14532d;margin-top:6px;">提供英文原版 <code>og-en-1200x630.png</code> + 中文期末版 <code>og-zh-1200x630.png</code> + 小红书 3:4 竖版海报 <code>poster-zh-3x4.png</code>，100% 兼容全平台爬虫。</p>
+        </div>
+      </div>
+      <div class="diag-grid" style="margin-top:18px;">
+        <div>
+          <strong style="font-size:14px;">英文原站替换图（1200×630 PNG）</strong>
+          <img class="img-full" src="assets/og-en-1200x630.png" alt="EN PNG OG Card" />
+        </div>
+        <div>
+          <strong style="font-size:14px;">中文期末版分享图（1200×630 PNG）</strong>
+          <img class="img-full" src="assets/og-zh-1200x630.png" alt="ZH PNG OG Card" />
+        </div>
+      </div>
+      <div style="margin-top:20px;max-width:420px;">
+        <strong style="font-size:14px;">小红书 / 校园群 3:4 竖版宣传海报（1080×1440 PNG）</strong>
+        <img class="img-full" src="assets/poster-zh-3x4.png" alt="Chinese Finals 3:4 Promo Poster" />
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    Demo-First Preview for AI Study Notes Generator (aistudynotesgenerator.online) · NovaDev Studio · novadev.works@tutamail.com
+  </footer>
+
+  <script>
+    let cards = [], cur = 0, flipped = false;
+    function buildCards() {
+      const lines = document.getElementById('study-input').value.split(/\n+/).map(s => s.trim()).filter(Boolean);
+      cards = lines.map((line, i) => {
+        const parts = line.split(/[：:，,]/);
+        const topic = parts[0].slice(0, 28);
+        return { q: `考点 #${i + 1}：请简述「${topic}」的核心机制与作用？`, a: line };
+      });
+      if (!cards.length) cards = [{ q: '请输入至少一行讲义内容', a: '支持中文或英文段落自动切分' }];
+      cur = 0; flipped = false; renderCard();
+    }
+    function renderCard() {
+      const c = cards[cur];
+      document.getElementById('fc-idx').textContent = `FLASHCARD ${cur + 1} / ${cards.length} · 点击卡片翻转`;
+      document.getElementById('fc-body').textContent = flipped ? c.a : c.q;
+      document.getElementById('fc-side').textContent = flipped ? '✓ 参考解析面' : '❓ 考点提问面';
+    }
+    function flipCard() { flipped = !flipped; renderCard(); }
+    function stepCard(d) { cur = (cur + d + cards.length) % cards.length; flipped = false; renderCard(); }
+    function downloadCardPng() {
+      const cv = document.getElementById('share-canvas');
+      const ctx = cv.getContext('2d');
+      const g = ctx.createLinearGradient(0, 0, 900, 520);
+      g.addColorStop(0, '#1e1b4b'); g.addColorStop(1, '#4f46e5');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 900, 520);
+      ctx.fillStyle = '#c7d2fe'; ctx.font = 'bold 22px "Microsoft YaHei", sans-serif';
+      ctx.fillText('AI Study Notes Generator · 期末核心考点卡', 48, 68);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 30px "Microsoft YaHei", sans-serif';
+      const txt = cards[cur].a;
+      let y = 160;
+      for (let i = 0; i < txt.length; i += 24) {
+        ctx.fillText(txt.slice(i, i + 24), 48, y);
+        y += 48;
+      }
+      ctx.fillStyle = '#a5b4fc'; ctx.font = '20px Consolas, monospace';
+      ctx.fillText('aistudynotesgenerator.online · 免费生成讲义笔记与刷题闪卡', 48, 468);
+      const a = document.createElement('a');
+      a.download = `study-flashcard-${cur + 1}.png`;
+      a.href = cv.toDataURL('image/png');
+      a.click();
+    }
+    buildCards();
+  </script>
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Channel Analyzer 中文版 (/zh/) — 出海创作者与 MCN 频道健康卡预览</title>
+  <meta name="description" content="为 youtubechannelanalyzer.com 定制的 /zh/ 高转化中文落地页、交互式频道健康卡与 RPM 收益估算器，以及小红书/微信中文宣传海报。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="YouTube Channel Analyzer 中文版 — 粘贴链接一屏看懂任意 YouTube 频道" />
+  <meta property="og:description" content="免注册每天免费查 2 次：订阅增速、爆款 Outlier 视频、相似对标频道与非官方收益区间估算。" />
+  <meta property="og:image" content="https://dreamt-deer-waking-fish.github.io/novadev-studio/preview-ytanalyzer/assets/og-yt-zh-1200x630.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root { --bg: #09090b; --card: #18181b; --card2: #27272a; --border: rgba(248,113,113,0.22); --text: #fafafa; --muted: #a1a1aa; --red: #ef4444; --green: #4ade80; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    .preview-bar {
+      position: sticky; top: 0; z-index: 50; background: #2c0b0e; border-bottom: 1px solid rgba(248,113,113,0.4);
+      padding: 10px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px;
+    }
+    .preview-bar .tag { background: rgba(239,68,68,0.25); color: #fecaca; padding: 3px 10px; border-radius: 999px; font-weight: 800; margin-right: 8px; }
+    .cta-btn { background: var(--red); color: #fff; font-weight: 800; padding: 8px 16px; border-radius: 8px; display: inline-block; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+    .hero { text-align: center; padding: 44px 0 32px; }
+    .pill { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(239,68,68,0.16); border: 1px solid var(--border); color: #fca5a5; font-size: 13px; font-weight: 800; margin-bottom: 16px; }
+    h1 { font-size: clamp(30px, 4.8vw, 48px); line-height: 1.18; font-weight: 900; margin-bottom: 14px; }
+    h1 span { color: #f87171; }
+    .sub { color: var(--muted); max-width: 720px; margin: 0 auto 24px; font-size: 16.5px; }
+    .card { background: var(--card); border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; padding: 24px; margin-bottom: 24px; }
+    .presets { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .pbtn { padding: 8px 15px; border-radius: 999px; background: var(--card2); border: 1px solid rgba(255,255,255,0.12); color: #d4d4d8; cursor: pointer; font-weight: 700; font-size: 13.5px; }
+    .pbtn.active { background: rgba(239,68,68,0.22); border-color: #f87171; color: #fff; }
+    .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin: 18px 0; }
+    .m-box { background: var(--card2); border-radius: 14px; padding: 16px; }
+    .m-lbl { font-size: 12.5px; color: var(--muted); }
+    .m-val { font-size: 26px; font-weight: 900; margin-top: 4px; }
+    .sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,0.08); }
+    input[type="range"] { width: 100%; accent-color: #ef4444; margin-top: 8px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .img-full { width: 100%; border-radius: 14px; border: 1px solid rgba(255,255,255,0.12); display: block; margin-top: 10px; }
+    details { background: var(--card2); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+    summary { font-weight: 800; cursor: pointer; font-size: 15px; }
+    details p { color: #d4d4d8; font-size: 14px; margin-top: 8px; }
+    footer { padding: 34px 0 46px; text-align: center; color: #71717a; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="preview-bar">
+    <div><span class="tag">/zh/ 中文转化预览</span> 为 <strong>youtubechannelanalyzer.com</strong> 定制的出海创作者中文落地页 + 中文社交宣传视觉包</div>
+    <a class="cta-btn" href="https://xiaostarfire.com/creators/novadev-studio/products/custom-ytanalyzer-zh-kit/" target="_blank" rel="noopener">获取完整 /zh/ 源码 + 中宣海报包 (¥199) →</a>
+  </div>
+
+  <div class="container">
+    <section class="hero">
+      <div class="pill">▶ 专为中国出海 YouTube 博主、跨境品牌 &amp; MCN 打造 · 免注册每日免费 2 次</div>
+      <h1>粘贴频道链接，<br/><span>一屏看懂任意 YouTube 频道的增长与变现</span></h1>
+      <p class="sub">
+        输入频道 URL、@handle 或 Channel ID，10 秒生成完整频道健康体检卡：订阅总量、近 15 期均值、周更频率、高倍爆款 Outlier 视频、同赛道相似频道，以及非官方广告收益区间估算。
+      </p>
+      <a class="cta-btn" style="padding:13px 28px;font-size:16px;" href="https://youtubechannelanalyzer.com" target="_blank" rel="noopener">前往原站立即免费体检频道 →</a>
+    </section>
+
+    <section class="card">
+      <h2 style="font-size:22px;font-weight:900;margin-bottom:6px;">中文交互预览：出海赛道频道健康卡 &amp; RPM 收益区间估算器</h2>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:16px;">点击下方典型出海赛道预设，或拖动月播放量与赛道 RPM，实时体验中文引导转化效果：</p>
+      <div class="presets">
+        <button class="pbtn active" onclick="loadPreset('ai', this)">🤖 海外 AI 工具教程频道</button>
+        <button class="pbtn" onclick="loadPreset('tech', this)">📱 3C 数码开箱测评频道</button>
+        <button class="pbtn" onclick="loadPreset('fin', this)">💼 美股 / 跨境商业分析频道</button>
+      </div>
+      <div class="metrics">
+        <div class="m-box"><div class="m-lbl">频道订阅规模</div><div class="m-val" id="m-subs">128K</div></div>
+        <div class="m-box"><div class="m-lbl">条均播放 / 爆款倍率</div><div class="m-val" style="color:#f87171;" id="m-avg">64K (4.8x)</div></div>
+        <div class="m-box"><div class="m-lbl">推荐更新节奏</div><div class="m-val" id="m-cad">2.1 / 周</div></div>
+        <div class="m-box"><div class="m-lbl">非官方月收益区间 (USD)</div><div class="m-val" style="color:var(--green);" id="m-rev">$2,400 – $5,600</div></div>
+      </div>
+      <div class="sliders">
+        <div>
+          <label style="font-size:13.5px;font-weight:700;">月度总播放量：<span id="lbl-views" style="color:#fca5a5;">80 万次</span></label>
+          <input type="range" id="rng-views" min="10" max="500" step="10" value="80" oninput="recalc()" />
+        </div>
+        <div>
+          <label style="font-size:13.5px;font-weight:700;">赛道有效千次播放收益 (RPM)：<span id="lbl-rpm" style="color:#4ade80;">$5.0 / 1K</span></label>
+          <input type="range" id="rng-rpm" min="1" max="18" step="0.5" value="5" oninput="recalc()" />
+        </div>
+      </div>
+      <p style="font-size:12.5px;color:#71717a;margin-top:12px;">注：收益区间为基于公开播放量与赛道 RPM 经验值的非官方估算，仅用于出海选品与 KOL 合作前参考。</p>
+    </section>
+
+    <section class="card">
+      <h2 style="font-size:22px;font-weight:900;margin-bottom:8px;">配套中文推广视觉包（适配阮一峰周刊读者转发、微信群与小红书）</h2>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:16px;">原站英文版已有 1200×630 OG 图；本套装专门补齐中文 <code>/zh/</code> 路由专属的中文 OG 分享图与 3:4 小红书种草海报：</p>
+      <div class="grid-2">
+        <div>
+          <strong style="font-size:14px;">中文 <code>/zh/</code> 专属 OG 卡片（1200×630 PNG）</strong>
+          <img class="img-full" src="assets/og-yt-zh-1200x630.png" alt="YouTube Channel Analyzer 中文 OG 分享图" />
+        </div>
+        <div>
+          <strong style="font-size:14px;">小红书 / 跨境运营群竖版海报（1080×1440 PNG）</strong>
+          <img class="img-full" src="assets/poster-yt-zh-3x4.png" alt="YouTube Channel Analyzer 中文竖版海报" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="font-size:20px;font-weight:900;margin-bottom:14px;">出海创作者高频问题（内置 SEO 中文 FAQ 模块）</h2>
+      <details open>
+        <summary>1. 不注册账号也能查竞品频道吗？</summary>
+        <p>可以。无需登录或绑定 Google 账号，每位访客每天可免费生成 2 份完整的频道健康体检卡，快速验证赛道天花板。</p>
+      </details>
+      <details>
+        <summary>2. 什么是「Outlier 离群爆款视频」，对起新号有什么用？</summary>
+        <p>当某期视频播放量远高于该频道日常均值（例如达到 3x–10x）时，往往意味着标题钩子、封面构图或选题踩中了高需求缺口，最适合新号直接拆解复刻。</p>
+      </details>
+      <details>
+        <summary>3. 跨境品牌找海外 YouTube KOL 合作前怎么用这个工具避坑？</summary>
+        <p>别只看总订阅数（可能是几年前的老粉僵尸号）。用健康卡一眼核对近 15 期真实条均播放、周更稳定度与相似竞品报价区间，10 秒筛掉注水频道。</p>
+      </details>
+    </section>
+  </div>
+
+  <footer>
+    Demo-First Preview for YouTube Channel Analyzer (youtubechannelanalyzer.com) · NovaDev Studio · novadev.works@tutamail.com
+  </footer>
+
+  <script>
+    const PRESETS = {
+      ai: { subs: '128K', avg: '64K (4.8x Outlier)', cad: '2.1 / 周', views: 80, rpm: 6.5 },
+      tech: { subs: '843K', avg: '214K (3.6x Outlier)', cad: '1.8 / 周', views: 220, rpm: 4.5 },
+      fin: { subs: '215K', avg: '89K (5.2x Outlier)', cad: '1.5 / 周', views: 90, rpm: 12.5 }
+    };
+    function loadPreset(k, btn) {
+      document.querySelectorAll('.pbtn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const p = PRESETS[k];
+      document.getElementById('m-subs').textContent = p.subs;
+      document.getElementById('m-avg').textContent = p.avg;
+      document.getElementById('m-cad').textContent = p.cad;
+      document.getElementById('rng-views').value = p.views;
+      document.getElementById('rng-rpm').value = p.rpm;
+      recalc();
+    }
+    function recalc() {
+      const v = Number(document.getElementById('rng-views').value); // 万次
+      const rpm = Number(document.getElementById('rng-rpm').value);
+      document.getElementById('lbl-views').textContent = v + ' 万次 / 月';
+      document.getElementById('lbl-rpm').textContent = '$' + rpm.toFixed(1) + ' / 1K';
+      const base = v * 10 * rpm; // v*10000 / 1000 * rpm
+      const lo = Math.round(base * 0.65).toLocaleString();
+      const hi = Math.round(base * 1.35).toLocaleString();
+      document.getElementById('m-rev').textContent = `$${lo} – $${hi}`;
+    }
+    recalc();
+  </script>
+</body>
+</html>

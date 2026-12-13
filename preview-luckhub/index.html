@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LuckHub 余位雷达 — 社交分享 OG 图修复 &amp; 传播海报定制预览</title>
+  <meta name="description" content="为 LuckHub 余位雷达 (slot.luckhub.cc) 补齐缺失的 1200×630 og:image 社交分享卡、两张 3:4 竖版引流海报及高转化首屏预览。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="LuckHub 余位雷达 — 免费直查官网实时现货与稀缺余位，放号瞬间自动叫醒" />
+  <meta property="og:description" content="24 小时全天候监测 50 大稀缺余位与官翻补货，Bark 穿透静音叫醒，一次性周期卡绝不自动续费。" />
+  <meta property="og:image" content="https://dreamt-deer-waking-fish.github.io/novadev-studio/preview-luckhub/assets/og-luckhub-1200x630.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root { --bg: #040d14; --card: #0c1a26; --border: rgba(52,211,153,0.24); --text: #f1f5f9; --muted: #94a3b8; --green: #10b981; --mint: #34d399; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    .preview-bar {
+      position: sticky; top: 0; z-index: 50; background: #06211c; border-bottom: 1px solid rgba(52,211,153,0.4);
+      padding: 10px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px;
+    }
+    .preview-bar .tag { background: rgba(16,185,129,0.22); color: #6ee7b7; padding: 3px 10px; border-radius: 999px; font-weight: 800; margin-right: 8px; }
+    .cta-btn { background: var(--green); color: #022c22; font-weight: 800; padding: 8px 16px; border-radius: 8px; display: inline-block; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .hero { padding: 44px 0 28px; text-align: center; }
+    h1 { font-size: clamp(28px, 4.5vw, 44px); line-height: 1.2; font-weight: 900; margin-bottom: 14px; }
+    h1 span { color: var(--mint); }
+    .sub { color: var(--muted); max-width: 720px; margin: 0 auto 24px; font-size: 16px; }
+    .section { padding: 28px 0; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+    .toggle-wrap { display: flex; justify-content: center; gap: 12px; margin-bottom: 22px; flex-wrap: wrap; }
+    .tbtn { padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border); background: #0a1520; color: var(--muted); font-weight: 700; cursor: pointer; font-size: 14px; }
+    .tbtn.active { background: rgba(16,185,129,0.2); border-color: var(--mint); color: #fff; }
+    .sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; align-items: start; }
+    .mock-box { background: #0f172a; border: 1px solid rgba(148,163,184,0.22); border-radius: 14px; overflow: hidden; }
+    .mock-head { padding: 10px 14px; font-size: 12px; color: #94a3b8; border-bottom: 1px solid rgba(148,163,184,0.14); display: flex; justify-content: space-between; }
+    .mock-body { padding: 16px; }
+    .broken-thumb { height: 180px; border: 2px dashed rgba(248,113,113,0.45); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fca5a5; font-size: 13.5px; background: rgba(127,29,29,0.16); margin-bottom: 12px; text-align: center; padding: 12px; }
+    .fixed-thumb { width: 100%; border-radius: 10px; display: block; margin-bottom: 12px; border: 1px solid rgba(52,211,153,0.3); }
+    pre { background: #020810; border: 1px solid rgba(148,163,184,0.2); border-radius: 10px; padding: 14px; overflow-x: auto; font-size: 12.5px; color: #a7f3d0; font-family: Consolas, monospace; margin-top: 12px; }
+    .copy-btn { background: rgba(52,211,153,0.16); border: 1px solid var(--mint); color: #a7f3d0; padding: 6px 14px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 12.5px; }
+    .posters { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; margin-top: 18px; }
+    .poster-card img { width: 100%; border-radius: 14px; border: 1px solid var(--border); display: block; }
+    .poster-cap { margin-top: 10px; font-size: 14px; color: #cbd5e1; font-weight: 700; }
+    .radar-filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .scene-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .scene-item { background: rgba(255,255,255,0.03); border: 1px solid rgba(148,163,184,0.16); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+    .scene-tag { font-size: 11px; font-weight: 800; color: var(--mint); }
+    .toast { position: fixed; right: 20px; bottom: 20px; background: #064e3b; border: 1px solid #34d399; color: #fff; padding: 14px 18px; border-radius: 12px; box-shadow: 0 12px 32px rgba(0,0,0,0.5); display: none; max-width: 320px; z-index: 99; }
+    footer { padding: 34px 0 46px; text-align: center; color: #64748b; font-size: 13px; border-top: 1px solid rgba(148,163,184,0.12); margin-top: 28px; }
+  </style>
+</head>
+<body>
+  <div class="preview-bar">
+    <div><span class="tag">LIVE 修复预览</span> 针对 <strong>slot.luckhub.cc</strong> 实测缺失 <code>og:image</code> 制作的社交卡片 + 3 张高转化宣传图</div>
+    <a class="cta-btn" href="https://xiaostarfire.com/creators/novadev-studio/products/custom-luckhub-visual-kit/" target="_blank" rel="noopener">获取无水印 3 张高清 PNG + 代码补丁 (¥199) →</a>
+  </div>
+
+  <div class="container">
+    <section class="hero">
+      <h1>为 <span>LuckHub 余位雷达</span> 补齐社交分享视觉卡片</h1>
+      <p class="sub">
+        实测今天（2026-12-13）<code>slot.luckhub.cc</code> 已配置 <code>og:title</code> 与 <code>og:description</code>，但缺少 <code>og:image</code> 与 <code>twitter:image</code>——导致在 V2EX、微信、X、Telegram 转发时只显示文字白框。下方可直接对比修复前后效果。
+      </p>
+    </section>
+
+    <section class="section">
+      <div class="card">
+        <div class="toggle-wrap">
+          <button class="tbtn" id="btn-before" onclick="setSim('before')">修复前：当前生产站点缺失 og:image</button>
+          <button class="tbtn active" id="btn-after" onclick="setSim('after')">修复后：接入 1200×630 雷达分享卡</button>
+        </div>
+        <div class="sim-grid">
+          <div class="mock-box">
+            <div class="mock-head"><span>X / Telegram / Discord 大图卡片预览</span><span id="sim-status" style="color:#34d399;font-weight:700;">已修复 ✓</span></div>
+            <div class="mock-body">
+              <div id="view-before" style="display:none;">
+                <div class="broken-thumb">
+                  <strong>未检测到 og:image / twitter:image</strong>
+                  <span style="margin-top:6px;">社交平台爬虫无法抓取封面图，仅展示灰框或纯文本链接，点击率下降 40%–60%。</span>
+                </div>
+              </div>
+              <div id="view-after">
+                <img class="fixed-thumb" src="assets/og-luckhub-1200x630.png" alt="LuckHub 1200x630 OG Share Card" />
+              </div>
+              <div style="font-size:15px;font-weight:800;margin-bottom:4px;">LuckHub 余位雷达 — 免费直查官网实时现货与稀缺余位，放号瞬间自动叫醒</div>
+              <div style="font-size:13px;color:#94a3b8;">slot.luckhub.cc · 覆盖国内外 50 大稀缺余位与补货场景，一次买断绝不自动续费</div>
+            </div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <h3 style="font-size:17px;">30 秒直接粘贴进 &lt;head&gt; 的修复补丁</h3>
+              <button class="copy-btn" onclick="copyPatch()">复制代码</button>
+            </div>
+            <pre id="meta-patch">&lt;meta property="og:image" content="https://slot.luckhub.cc/og-luckhub-1200x630.png" /&gt;
+&lt;meta property="og:image:width" content="1200" /&gt;
+&lt;meta property="og:image:height" content="630" /&gt;
+&lt;meta property="og:image:alt" content="LuckHub 余位雷达 - 50大稀缺余位与官翻补货实时监测" /&gt;
+&lt;meta name="twitter:card" content="summary_large_image" /&gt;
+&lt;meta name="twitter:image" content="https://slot.luckhub.cc/og-luckhub-1200x630.png" /&gt;</pre>
+            <p style="margin-top:14px;font-size:14px;color:#cbd5e1;">
+              完整交付包内含：<strong>1 张 1200×630 PNG OG 图</strong> + <strong>2 张 1080×1440（3:4）小红书/朋友圈竖版宣传海报</strong> + 可编辑 HTML/SVG 源文件 + 响应式 Hero 区块源码，以及 <strong>1 次按需文案微调</strong>。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 style="font-size:24px;font-weight:800;margin-bottom:8px;">配套 2 张 3:4 竖版裂变宣传海报（适配小红书 / 朋友圈 / 社群）</h2>
+      <p style="color:var(--muted);font-size:14.5px;">针对 LuckHub 最核心的两大付费转化场景分别设计，1080×1440 高清 PNG 直发无压缩糊字。</p>
+      <div class="posters">
+        <div class="card poster-card">
+          <img src="assets/poster-luckhub-apple-3x4.png" alt="Apple 官翻与深圳公租房竖版海报" />
+          <div class="poster-cap">海报 A（1080×1440）：国内刚需 — Apple/DJI 官翻 + 深圳公租房/事业编递补</div>
+        </div>
+        <div class="card poster-card">
+          <img src="assets/poster-luckhub-global-3x4.png" alt="Global Entry 与京都任天堂博物馆竖版海报" />
+          <div class="poster-cap">海报 B（1080×1440）：海外稀缺 — Global Entry 144 机场 + 京都任天堂退票</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card">
+        <h2 style="font-size:22px;font-weight:800;margin-bottom:8px;">附赠：高转化互动体验模块预览（点击任意场景模拟 Bark 叫醒效果）</h2>
+        <p style="color:var(--muted);font-size:14px;margin-bottom:16px;">放在首屏让新访客 3 秒直观体验「放号瞬间叫醒」的核心价值，提升周期卡下单率。</p>
+        <div class="radar-filters">
+          <button class="tbtn active" onclick="filterScenes('all', this)">全部精选</button>
+          <button class="tbtn" onclick="filterScenes('cn', this)">国内 13 场景</button>
+          <button class="tbtn" onclick="filterScenes('global', this)">海外 37 场景</button>
+        </div>
+        <div class="scene-grid" id="scene-grid"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="bark-toast"></div>
+  <footer>
+    Demo-First Preview for LuckHub 余位雷达 (slot.luckhub.cc) · NovaDev Studio · novadev.works@tutamail.com
+  </footer>
+
+  <script>
+    function setSim(mode) {
+      document.getElementById('btn-before').classList.toggle('active', mode === 'before');
+      document.getElementById('btn-after').classList.toggle('active', mode === 'after');
+      document.getElementById('view-before').style.display = mode === 'before' ? 'block' : 'none';
+      document.getElementById('view-after').style.display = mode === 'after' ? 'block' : 'none';
+      const st = document.getElementById('sim-status');
+      st.textContent = mode === 'after' ? '已修复 ✓' : '缺失 og:image ✗';
+      st.style.color = mode === 'after' ? '#34d399' : '#f87171';
+    }
+    function copyPatch() {
+      navigator.clipboard.writeText(document.getElementById('meta-patch').innerText);
+      showToast('已复制 OG Meta 代码补丁', '直接粘贴到 slot.luckhub.cc 的 HTML <head> 即可生效。');
+    }
+    const SCENES = [
+      { cat: 'cn', name: 'Apple 中国官翻按配置盯防', msg: 'MacBook Pro M4 24G/1TB 官网放出现货 1 台，立省 ¥2,300！' },
+      { cat: 'cn', name: '深圳公租房 / 保租房 / 人才房', msg: '南山区最新配租通告已发布，点击直达官网报名页。' },
+      { cat: 'cn', name: '京沪广深粤苏事业编与医院递补', msg: '检测到最新递补公示名单更新，已秒级推送。' },
+      { cat: 'global', name: 'Global Entry / NEXUS 144 机场', msg: 'SFO 机场释放 2026-12-19 09:40 退号面签位！' },
+      { cat: 'global', name: '京都任天堂博物馆官方退票', msg: '2026-12-26 14:00 场次检测到 2 张退票放回！' },
+      { cat: 'global', name: '硅谷 AI / 量化放岗 &amp; 稀缺 VPS', msg: '监测到目标团队新增核心岗位 / 稀缺机型补货。' }
+    ];
+    function filterScenes(cat, btn) {
+      document.querySelectorAll('.radar-filters .tbtn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const grid = document.getElementById('scene-grid');
+      grid.innerHTML = '';
+      SCENES.filter(s => cat === 'all' || s.cat === cat).forEach(s => {
+        const div = document.createElement('div');
+        div.className = 'scene-item';
+        div.innerHTML = `<span class="scene-tag">${s.cat === 'cn' ? '● 国内高频' : '● 海外稀缺'}</span><strong>${s.name}</strong><button class="copy-btn" style="margin-top:6px;align-self:flex-start;">模拟 Bark 穿透推送</button>`;
+        div.querySelector('button').onclick = () => showToast('🔔 Bark 强提醒 · ' + s.name, s.msg);
+        grid.appendChild(div);
+      });
+    }
+    let timer;
+    function showToast(title, msg) {
+      const t = document.getElementById('bark-toast');
+      t.innerHTML = `<div style="font-weight:800;margin-bottom:4px;color:#6ee7b7;">${title}</div><div style="font-size:13px;color:#e2e8f0;">${msg}</div>`;
+      t.style.display = 'block';
+      clearTimeout(timer);
+      timer = setTimeout(() => t.style.display = 'none', 4000);
+    }
+    filterScenes('all', document.querySelector('.radar-filters .tbtn'));
+  </script>
+</body>
+</html>
