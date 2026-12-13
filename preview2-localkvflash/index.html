@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LocalKVFlash — OG 分享图补齐 &amp; Mac/PC 统一内存扩容省钱估算器预览</title>
+  <meta name="description" content="为 jfson.github.io/LocalKVFlash/ 补齐缺失的 og:image 社交分享卡，并打造零依赖交互式 Mac/PC 内存+SSD 扩容与硬件省钱估算器。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="LocalKVFlash — Unified RAM Expansion &amp; Up to 120 tok/s Local LLM Engine" />
+  <meta property="og:description" content="借用闲置 NVMe SSD 为 16GB/24GB Mac 与 PC 无损扩容统一内存，本地跑开源大模型提速可达 120 tok/s，退出 0 B 残留。" />
+  <meta property="og:image" content="https://dreamt-deer-waking-fish.github.io/novadev-studio/preview2-localkvflash/assets/og-localkvflash-1200x630.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root { --bg: #020617; --card: #0f172a; --card2: #1e293b; --border: rgba(56,189,248,0.25); --text: #f8fafc; --muted: #94a3b8; --blue: #38bdf8; --green: #34d399; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    .preview-bar {
+      position: sticky; top: 0; z-index: 50; background: #08203e; border-bottom: 1px solid rgba(56,189,248,0.4);
+      padding: 10px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px;
+    }
+    .preview-bar .tag { background: rgba(56,189,248,0.22); color: #7dd3fc; padding: 3px 10px; border-radius: 999px; font-weight: 800; margin-right: 8px; }
+    .cta-btn { background: #0284c7; color: #fff; font-weight: 800; padding: 8px 16px; border-radius: 8px; display: inline-block; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+    .hero { text-align: center; padding: 44px 0 28px; }
+    h1 { font-size: clamp(28px, 4.6vw, 44px); font-weight: 900; line-height: 1.2; margin-bottom: 12px; }
+    h1 span { color: var(--blue); }
+    .sub { color: var(--muted); max-width: 720px; margin: 0 auto 22px; font-size: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 24px; margin-bottom: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    label { display: block; font-size: 13px; font-weight: 700; color: #cbd5e1; margin-bottom: 6px; }
+    select { width: 100%; padding: 10px 12px; border-radius: 10px; background: #020617; border: 1px solid rgba(148,163,184,0.28); color: #fff; font-size: 14px; }
+    .stat { background: var(--card2); border-radius: 14px; padding: 18px; }
+    .stat-l { font-size: 12.5px; color: var(--muted); }
+    .stat-v { font-size: 28px; font-weight: 900; margin-top: 4px; }
+    .bar-track { height: 22px; background: #1e293b; border-radius: 8px; overflow: hidden; margin-top: 6px; }
+    .bar-fill { height: 100%; border-radius: 8px; transition: width .25s; }
+    pre { background: #020617; border: 1px solid rgba(56,189,248,0.28); border-radius: 12px; padding: 14px; overflow-x: auto; font-size: 12.5px; color: #a7f3d0; font-family: Consolas, monospace; }
+    .btn-sm { background: rgba(56,189,248,0.18); border: 1px solid var(--blue); color: #bae6fd; padding: 7px 14px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 13px; }
+    .img-full { width: 100%; border-radius: 12px; border: 1px solid var(--border); display: block; margin-top: 10px; }
+    footer { padding: 34px 0 46px; text-align: center; color: #64748b; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="preview-bar">
+    <div><span class="tag">LIVE 升级预览</span> 为 <strong>LocalKVFlash</strong> 补齐缺失的 <code>og:image</code> 分享卡 + 嵌入式「硬件内存扩容与省钱估算器」</div>
+    <a class="cta-btn" href="https://xiaostarfire.com/creators/novadev-studio/products/custom2-localkvflash-kit/" target="_blank" rel="noopener">获取无水印 OG 图 + 交互估算器源码包 (¥199) →</a>
+  </div>
+
+  <div class="container">
+    <section class="hero">
+      <h1>测一测你的 <span>Mac / PC</span> 用 LocalKVFlash 能跑多大开源模型？</h1>
+      <p class="sub">
+        实测今天（2026-12-13）<code>jfson.github.io/LocalKVFlash/</code> 已配 <code>og:title</code> 与 <code>og:description</code>，但缺少 <code>og:image</code> 导致周刊与 HelloGitHub 转发无预览图；同时加上下方互动硬件估算器，可让 16GB/24GB 笔记本用户 5 秒看懂省下多少内存升级费。
+      </p>
+    </section>
+
+    <section class="card">
+      <h2 style="font-size:22px;font-weight:900;margin-bottom:14px;">① 交互式统一内存扩容 &amp; 硬件省钱估算器（零依赖可嵌入官网）</h2>
+      <div class="grid-3">
+        <div>
+          <label>你的电脑物理内存 (Physical RAM)</label>
+          <select id="kv-ram" onchange="calcKV()">
+            <option value="16">16 GB (MacBook Air / Pro 入门款)</option>
+            <option value="24" selected>24 GB (MacBook Pro M4 主流款)</option>
+            <option value="32">32 GB (开发者工作站 / Windows PC)</option>
+          </select>
+        </div>
+        <div>
+          <label>目标本地开源模型规格</label>
+          <select id="kv-model" onchange="calcKV()">
+            <option value="14">14B 稠密模型 (无损/轻量化 ~18–28 GB 足迹)</option>
+            <option value="32" selected>32B 旗舰推理模型 (~34–46 GB 权重+长上下文 KV)</option>
+            <option value="70">70B / MoE 大模型 (~56–72 GB 权重+KV)</option>
+          </select>
+        </div>
+        <div>
+          <label>本机空闲 NVMe SSD 空间</label>
+          <select id="kv-ssd" onchange="calcKV()">
+            <option value="32">32 GB 临时借用空间（退出 0 B 残留）</option>
+            <option value="64" selected>64 GB 临时借用空间（退出 0 B 残留）</option>
+            <option value="128">128 GB 临时借用空间（退出 0 B 残留）</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="stat"><div class="stat-l">等效扩展后可用工作空间</div><div class="stat-v" style="color:var(--blue);" id="kv-total">88 GB</div></div>
+        <div class="stat"><div class="stat-l">相比选购同级大内存 Mac 预计省下</div><div class="stat-v" style="color:var(--green);" id="kv-save">¥4,500</div></div>
+        <div class="stat"><div class="stat-l">日常办公软件 (浏览器/IDE) 流畅度</div><div class="stat-v" style="font-size:20px;color:#fff;margin-top:10px;" id="kv-ux">流畅不卡顿 ✓</div></div>
+      </div>
+
+      <div style="margin-top:10px;">
+        <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700;"><span>传统直接加载（无 SSD 4 KiB KV 分页）</span><span id="kv-old-lbl" style="color:#f87171;"></span></div>
+        <div class="bar-track"><div id="kv-old-bar" class="bar-fill" style="background:#ef4444;"></div></div>
+      </div>
+      <div style="margin-top:14px;">
+        <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:700;"><span>开启 LocalKVFlash（无损权重 + NVMe 存算协同）</span><span id="kv-new-lbl" style="color:#34d399;"></span></div>
+        <div class="bar-track"><div id="kv-new-bar" class="bar-fill" style="background:linear-gradient(90deg,#0284c7,#34d399);"></div></div>
+      </div>
+      <p id="kv-note" style="font-size:13.5px;color:#cbd5e1;margin-top:14px;"></p>
+    </section>
+
+    <section class="card">
+      <div class="grid-2">
+        <div>
+          <h2 style="font-size:20px;font-weight:900;margin-bottom:6px;">② 补齐 1200×630 高清 PNG OG 分享卡</h2>
+          <p style="color:var(--muted);font-size:13.5px;">用于微信、X、V2EX、阮一峰周刊与 HelloGitHub 转发预览，告别空白链接卡片。</p>
+          <img class="img-full" src="assets/og-localkvflash-1200x630.png" alt="LocalKVFlash 1200x630 OG Share Card" />
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong style="font-size:16px;">粘贴进 &lt;head&gt; 的修复补丁</strong>
+            <button class="btn-sm" onclick="navigator.clipboard.writeText(document.getElementById('kv-meta').textContent);alert('已复制 OG 代码！');">复制代码</button>
+          </div>
+          <pre id="kv-meta">&lt;meta property="og:image" content="https://jfson.github.io/LocalKVFlash/og-localkvflash-1200x630.png" /&gt;
+&lt;meta property="og:image:width" content="1200" /&gt;
+&lt;meta property="og:image:height" content="630" /&gt;
+&lt;meta name="twitter:card" content="summary_large_image" /&gt;
+&lt;meta name="twitter:image" content="https://jfson.github.io/LocalKVFlash/og-localkvflash-1200x630.png" /&gt;</pre>
+          <p style="font-size:13.5px;color:#cbd5e1;margin-top:14px;">交付包内含无水印 1200×630 PNG 原图、去掉预览横幅的零依赖硬件估算器 JS/HTML 组件、Meta 补丁及 1 次按实测基准数据微调。</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>Demo-First Preview for LocalKVFlash (jfson.github.io/LocalKVFlash/) · NovaDev Studio · novadev.works@tutamail.com</footer>
+  <script>
+    function calcKV() {
+      const ram = Number(document.getElementById('kv-ram').value);
+      const model = Number(document.getElementById('kv-model').value);
+      const ssd = Number(document.getElementById('kv-ssd').value);
+      const needMap = { 14: 22, 32: 40, 70: 66 };
+      const need = needMap[model];
+      const total = ram + ssd;
+      const saveMap = { 16: model >= 32 ? '¥4,500–¥7,500' : '¥1,500–¥3,000', 24: model >= 70 ? '¥6,000+' : '¥3,000–¥4,500', 32: model >= 70 ? '¥4,500+' : '¥1,500–¥3,000' };
+      document.getElementById('kv-total').textContent = total + ' GB';
+      document.getElementById('kv-save').textContent = saveMap[ram];
+      const fitsOld = ram >= need + 6;
+      const fitsNew = total >= need + 8;
+      document.getElementById('kv-ux').textContent = fitsNew ? '浏览器/IDE 并行流畅 ✓' : '建议勾选更大 SSD 缓冲';
+      document.getElementById('kv-old-lbl').textContent = fitsOld ? '勉强运行（系统内存紧张）' : `物理内存缺口 ${need - ram + 6} GB（极易 OOM / 剧烈卡顿）`;
+      document.getElementById('kv-old-bar').style.width = fitsOld ? '55%' : '18%';
+      document.getElementById('kv-new-lbl').textContent = fitsNew ? '4 KiB NVMe 分页 + 6 级无损加速顺畅运行（最高可达 120 tok/s）' : '请将空闲 SSD 提升至 64GB+';
+      document.getElementById('kv-new-bar').style.width = fitsNew ? '92%' : '60%';
+      document.getElementById('kv-note').textContent = `当前配置：${ram} GB 物理内存 + ${ssd} GB 临时 NVMe 空间，运行 ${model}B 级开源模型（预估总足迹 ~${need} GB）且退出后自动释放 100% 磁盘占用（0 B 残留）。注：吞吐速度取决于具体芯片与模型架构，基准以官方仓库实测为准。`;
+    }
+    calcKV();
+  </script>
+</body>
+</html>

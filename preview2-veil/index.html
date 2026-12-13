@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veil — 自托管端到端加密团队聊天 (+@AI) 官网落地页与部署生成器预览</title>
+  <meta name="description" content="为 AtlanticSalmon-fx/veil 与 veil-demo.akndink.workers.dev 补齐完整 Open Graph 分享卡、产品官网展示页与 15 分钟 Cloudflare/Docker 部署配置向导。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Veil — Self-Hosted E2EE Team Chat on Cloudflare Workers with @AI" />
+  <meta property="og:description" content="15 分钟一键部署到自己的 Cloudflare 账号或 Docker，无需手机号、零服务器维护，端到端加密群聊里可直接 @AI。" />
+  <meta property="og:image" content="https://dreamt-deer-waking-fish.github.io/novadev-studio/preview2-veil/assets/og-veil-1200x630.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root { --bg: #020617; --card: #0f172a; --card2: #1e293b; --border: rgba(96,165,250,0.26); --text: #f8fafc; --muted: #94a3b8; --blue: #2563eb; --sky: #60a5fa; --green: #34d399; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    .preview-bar {
+      position: sticky; top: 0; z-index: 50; background: #0c1f4a; border-bottom: 1px solid rgba(96,165,250,0.45);
+      padding: 10px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px;
+    }
+    .preview-bar .tag { background: rgba(59,130,246,0.26); color: #bfdbfe; padding: 3px 10px; border-radius: 999px; font-weight: 800; margin-right: 8px; }
+    .cta-btn { background: var(--blue); color: #fff; font-weight: 800; padding: 8px 16px; border-radius: 8px; display: inline-block; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    .hero { text-align: center; padding: 48px 0 32px; }
+    .pill { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(37,99,235,0.18); border: 1px solid var(--border); color: #93c5fd; font-size: 13px; font-weight: 800; margin-bottom: 16px; }
+    h1 { font-size: clamp(32px, 4.8vw, 50px); line-height: 1.15; font-weight: 900; margin-bottom: 14px; }
+    h1 span { color: var(--sky); }
+    .sub { color: var(--muted); max-width: 720px; margin: 0 auto 24px; font-size: 16.5px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 24px; margin-bottom: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-bottom: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+    .feat { background: var(--card2); border-radius: 14px; padding: 18px; }
+    label { display: block; font-size: 13px; font-weight: 700; color: #cbd5e1; margin-bottom: 6px; }
+    select, input[type="text"] { width: 100%; padding: 10px 12px; border-radius: 10px; background: #020617; border: 1px solid rgba(148,163,184,0.28); color: #fff; font-size: 14px; }
+    pre { background: #020617; border: 1px solid var(--border); border-radius: 12px; padding: 16px; overflow-x: auto; font-size: 13px; color: #a7f3d0; font-family: Consolas, monospace; line-height: 1.65; }
+    .btn-sm { background: rgba(59,130,246,0.2); border: 1px solid var(--sky); color: #bfdbfe; padding: 7px 14px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 13px; }
+    .img-full { width: 100%; border-radius: 12px; border: 1px solid var(--border); display: block; margin-top: 10px; }
+    footer { padding: 34px 0 46px; text-align: center; color: #64748b; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="preview-bar">
+    <div><span class="tag">官网 &amp; OG 修复预览</span> 为 <strong>Veil (veil-demo.akndink.workers.dev)</strong> 补齐产品落地页、OG 分享图与 15 分钟部署向导</div>
+    <a class="cta-btn" href="https://xiaostarfire.com/creators/novadev-studio/products/custom2-veil-kit/" target="_blank" rel="noopener">获取完整官网源码 + OG 图 + 补丁包 (¥199) →</a>
+  </div>
+
+  <div class="container">
+    <section class="hero">
+      <div class="pill">🔒 OPEN SOURCE · ZERO PHONE · CLOUDFLARE WORKERS / DOCKER</div>
+      <h1>Veil: <span>端到端加密</span>团队群聊，<br/>群里还能直接 <span>@AI</span></h1>
+      <p class="sub">
+        实测 <code>veil-demo.akndink.workers.dev</code> 目前仅返回极简 <code>&lt;title&gt;Veil&lt;/title&gt;</code> 且缺失全部 <code>og:*</code> 标签（<code>OG: []</code>），新访客从 V2EX 点进来无法直观理解部署价值。此预览提供开箱即用的产品介绍页、部署配置向导与 1200×630 分享卡。
+      </p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <a class="cta-btn" style="padding:12px 24px;" href="https://veil-demo.akndink.workers.dev" target="_blank" rel="noopener">体验在线 Demo →</a>
+        <a class="btn-sm" style="padding:12px 22px;" href="https://github.com/AtlanticSalmon-fx/veil" target="_blank" rel="noopener">GitHub 源码仓库</a>
+      </div>
+    </section>
+
+    <section class="grid-3">
+      <div class="feat">
+        <div style="font-size:13px;color:var(--sky);font-weight:800;margin-bottom:6px;">01 · END-TO-END ENCRYPTED</div>
+        <h3 style="margin-bottom:6px;">端到端加密，免手机号</h3>
+        <p style="font-size:13.5px;color:#cbd5e1;">聊天内容在客户端完成加解密，自托管数据留在你自己的 Cloudflare / Docker 账号下。</p>
+      </div>
+      <div class="feat">
+        <div style="font-size:13px;color:var(--green);font-weight:800;margin-bottom:6px;">02 · 15-MIN ZERO SERVER</div>
+        <h3 style="margin-bottom:6px;">跑在自己的 Cloudflare 上</h3>
+        <p style="font-size:13.5px;color:#cbd5e1;">无需买 VPS、免运维数据库，约 15 分钟即可为小团队搭好私有加密协作群。</p>
+      </div>
+      <div class="feat">
+        <div style="font-size:13px;color:#c084fc;font-weight:800;margin-bottom:6px;">03 · IN-GROUP @AI</div>
+        <h3 style="margin-bottom:6px;">群聊中按需 @AI 协同</h3>
+        <p style="font-size:13.5px;color:#cbd5e1;">需要总结讨论、查资料或写清单时在群内显式 @AI，平衡隐私边界与团队效率。</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+        <h2 style="font-size:21px;font-weight:900;">交互式 15 分钟部署配置向导（Cloudflare Workers vs Docker）</h2>
+        <button class="btn-sm" onclick="navigator.clipboard.writeText(document.getElementById('v-out').textContent);alert('已复制部署命令！');">复制部署命令</button>
+      </div>
+      <div class="grid-3">
+        <div>
+          <label>托管环境 (Hosting Target)</label>
+          <select id="v-host" onchange="genVeil()">
+            <option value="cf">Cloudflare Workers (免服务器 · 推荐)</option>
+            <option value="docker">自有 VPS / 内网 Docker Compose</option>
+          </select>
+        </div>
+        <div>
+          <label>群内 @AI 模型接入</label>
+          <select id="v-ai" onchange="genVeil()">
+            <option value="openai">OpenAI Compatible API (GPT/Claude/DeepSeek)</option>
+            <option value="none">纯加密聊天（暂不启用 @AI）</option>
+          </select>
+        </div>
+        <div>
+          <label>团队自定义域名 (可选)</label>
+          <input type="text" id="v-dom" value="chat.your-team.dev" oninput="genVeil()" />
+        </div>
+      </div>
+      <pre id="v-out"></pre>
+    </section>
+
+    <section class="card">
+      <div class="grid-2">
+        <div>
+          <h2 style="font-size:20px;font-weight:900;margin-bottom:6px;">补齐 1200×630 高清 PNG OG 分享卡</h2>
+          <p style="color:var(--muted);font-size:13.5px;">用于 V2EX / X / 微信 / GitHub Social Preview，替换当前空白链接预览。</p>
+          <img class="img-full" src="assets/og-veil-1200x630.png" alt="Veil E2EE Team Chat OG Share Card" />
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong style="font-size:16px;">直接粘贴进 &lt;head&gt; 的 OG 修复补丁</strong>
+            <button class="btn-sm" onclick="navigator.clipboard.writeText(document.getElementById('v-meta').textContent);alert('已复制 OG 代码！');">复制代码</button>
+          </div>
+          <pre id="v-meta">&lt;meta name="description" content="Open-source self-hosted E2EE team chat on Cloudflare Workers or Docker with @AI." /&gt;
+&lt;meta property="og:type" content="website" /&gt;
+&lt;meta property="og:title" content="Veil — Self-Hosted E2EE Team Chat with @AI" /&gt;
+&lt;meta property="og:description" content="Deploy to your own Cloudflare account in ~15 minutes or self-host via Docker. No phone number needed." /&gt;
+&lt;meta property="og:image" content="https://veil-demo.akndink.workers.dev/og-veil-1200x630.png" /&gt;
+&lt;meta name="twitter:card" content="summary_large_image" /&gt;</pre>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>Demo-First Landing &amp; OG Fix Preview for Veil (github.com/AtlanticSalmon-fx/veil) · NovaDev Studio · novadev.works@tutamail.com</footer>
+  <script>
+    function genVeil() {
+      const h = document.getElementById('v-host').value;
+      const ai = document.getElementById('v-ai').value;
+      const dom = document.getElementById('v-dom').value || 'chat.your-team.dev';
+      const aiEnv = ai === 'openai'
+        ? 'AI_ENABLED=true\nAI_API_BASE=https://api.openai.com/v1\nAI_API_KEY=sk-your-key-here'
+        : 'AI_ENABLED=false';
+      document.getElementById('v-out').textContent = h === 'cf'
+        ? `# 1. 克隆 Veil 并登录 Cloudflare Wrangler\ngit clone https://github.com/AtlanticSalmon-fx/veil.git && cd veil\nnpx wrangler login\n\n# 2. 配置团队域名与 @AI 密钥\n# Custom Domain: ${dom}\n${aiEnv}\n\n# 3. 约 15 分钟一键部署至自有 Cloudflare 账号\nnpm install && npm run deploy`
+        : `# 1. 克隆 Veil 仓库\ngit clone https://github.com/AtlanticSalmon-fx/veil.git && cd veil\n\n# 2. 写入 .env\nAPP_DOMAIN=https://${dom}\n${aiEnv}\n\n# 3. Docker Compose 一键拉起自托管实例\ndocker compose up -d`;
+    }
+    genVeil();
+  </script>
+</body>
+</html>

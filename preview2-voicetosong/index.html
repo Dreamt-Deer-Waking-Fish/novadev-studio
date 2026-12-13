@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoiceToSong 中文版 (/zh/) — 录一段语音，用你的声音唱出一首歌</title>
+  <meta name="description" content="为 voicetosong.org 定制的高转化 /zh/ 中文落地页、互动 28 秒歌词与曲风灵感生成器，以及中文 1200×630 OG 图与小红书 3:4 推广海报。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="VoiceToSong 中文版 — 录一句话或哼一段旋律，浏览器用你自己的声音唱成歌" />
+  <meta property="og:description" content="每天第一首免费免注册！支持录音或上传 28 秒 MP3/WAV/M4A，Pop/Ballad/EDM 风格一键成曲试听与分享。" />
+  <meta property="og:image" content="https://dreamt-deer-waking-fish.github.io/novadev-studio/preview2-voicetosong/assets/og-voicetosong-zh-1200x630.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root { --bg: #090712; --card: #151024; --card2: #211938; --border: rgba(192,132,252,0.28); --text: #fafafa; --muted: #a1a1aa; --purple: #9333ea; --lilac: #c084fc; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    .preview-bar {
+      position: sticky; top: 0; z-index: 50; background: #260d42; border-bottom: 1px solid rgba(192,132,252,0.45);
+      padding: 10px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px;
+    }
+    .preview-bar .tag { background: rgba(192,132,252,0.24); color: #f3e8ff; padding: 3px 10px; border-radius: 999px; font-weight: 800; margin-right: 8px; }
+    .cta-btn { background: var(--purple); color: #fff; font-weight: 800; padding: 8px 16px; border-radius: 8px; display: inline-block; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    .hero { text-align: center; padding: 44px 0 30px; }
+    .pill { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(147,51,234,0.18); border: 1px solid var(--border); color: #e9d5ff; font-size: 13px; font-weight: 800; margin-bottom: 16px; }
+    h1 { font-size: clamp(30px, 4.8vw, 48px); line-height: 1.18; font-weight: 900; margin-bottom: 14px; }
+    h1 span { color: var(--lilac); }
+    .sub { color: var(--muted); max-width: 700px; margin: 0 auto 24px; font-size: 16.5px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 24px; margin-bottom: 24px; }
+    .chips { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .chip { padding: 8px 15px; border-radius: 999px; background: var(--card2); border: 1px solid rgba(192,132,252,0.22); color: #e4e4e7; cursor: pointer; font-weight: 700; font-size: 13.5px; }
+    .chip.active { background: rgba(147,51,234,0.35); border-color: var(--lilac); color: #fff; }
+    .lyric-box { background: #0e0a1a; border: 1px solid var(--border); border-radius: 14px; padding: 20px; font-size: 15.5px; line-height: 1.85; color: #f3e8ff; margin-bottom: 14px; white-space: pre-line; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+    .img-full { width: 100%; border-radius: 14px; border: 1px solid var(--border); display: block; margin-top: 10px; }
+    footer { padding: 34px 0 46px; text-align: center; color: #71717a; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="preview-bar">
+    <div><span class="tag">/zh/ 中文落地页预览</span> 为 <strong>VoiceToSong (voicetosong.org)</strong> 打造的中文首屏 + 互动歌词灵感助手 + 小红书/微信宣传海报</div>
+    <a class="cta-btn" href="https://xiaostarfire.com/creators/novadev-studio/products/custom2-voicetosong-kit/" target="_blank" rel="noopener">获取完整 /zh/ 源码 + 中文双图视觉包 (¥199) →</a>
+  </div>
+
+  <div class="container">
+    <section class="hero">
+      <div class="pill">🎵 每天第一首免费 · 免注册浏览器直接试听与分享</div>
+      <h1>录一句话或哼一段旋律，<br/><span>用你自己的声音唱出一首完整歌曲</span></h1>
+      <p class="sub">
+        不用下载 DAW、不懂乐理也能出歌：在浏览器直接录制或上传最长 28 秒（≤20 MB）的 MP3/WAV/M4A/AAC/OGG 语音，挑选 Pop 流行 / Ballad 抒情 / EDM 电音风格，几分钟拿到保留你本人音色的成曲！
+      </p>
+      <a class="cta-btn" style="padding:13px 28px;font-size:16px;" href="https://voicetosong.org" target="_blank" rel="noopener">立即打开 VoiceToSong 免费唱一首 →</a>
+    </section>
+
+    <section class="card">
+      <h2 style="font-size:21px;font-weight:900;margin-bottom:6px;">互动破冰组件：不知道录什么？挑个场景生成 20 秒开口朗读/哼唱词</h2>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:14px;">解决中文新访客「面对麦克风不知该唱什么」的流失痛点，点一下立刻拿到可照着读的 20 秒素材，再一键跳转原站录音：</p>
+      <div class="chips" id="v-chips">
+        <button class="chip active" onclick="pickV('ny', this)">🎆 2027 新年祝福彩蛋 (Pop)</button>
+        <button class="chip" onclick="pickV('bday', this)">🎂 好友生日恶搞/惊喜 (EDM)</button>
+        <button class="chip" onclick="pickV('love', this)">💌 温暖表白 / 纪念日 (Ballad)</button>
+        <button class="chip" onclick="pickV('work', this)">☕ 2026 年终打工人解压 (Pop)</button>
+      </div>
+      <div class="lyric-box" id="v-lyric"></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <button class="cta-btn" style="border:none;cursor:pointer;" onclick="navigator.clipboard.writeText(document.getElementById('v-lyric').textContent);alert('已复制朗读词！直接打开 voicetosong.org 照着录 15 秒即可。');">复制这段开口词</button>
+        <a class="chip" href="https://voicetosong.org" target="_blank" rel="noopener">去 voicetosong.org 录制 →</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="font-size:21px;font-weight:900;margin-bottom:6px;">配套中文社交传播视觉包（适配阮一峰周刊二次转发、小红书与微信群）</h2>
+      <p style="color:var(--muted);font-size:14px;margin-bottom:14px;">保留原站英文 OG 图不变，专门为 <code>/zh/</code> 中文落地页与小红书/朋友圈种草补齐两张高清 PNG：</p>
+      <div class="grid-2">
+        <div>
+          <strong style="font-size:14px;">中文 <code>/zh/</code> 专属 OG 卡片（1200×630 PNG）</strong>
+          <img class="img-full" src="assets/og-voicetosong-zh-1200x630.png" alt="VoiceToSong 中文 OG 分享图" />
+        </div>
+        <div>
+          <strong style="font-size:14px;">小红书 / 朋友圈 3:4 竖版引流海报（1080×1440 PNG）</strong>
+          <img class="img-full" src="assets/poster-voicetosong-zh-3x4.png" alt="VoiceToSong 中文 3:4 推广海报" />
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>Demo-First Preview for VoiceToSong (voicetosong.org) · NovaDev Studio · novadev.works@tutamail.com</footer>
+  <script>
+    const SCRIPTS = {
+      ny:   "【推荐风格：Pop 流行 · 录约 15 秒】\n告别忙碌的二〇二六，把烦恼留在昨天，\n新的一年愿你钱包鼓鼓、深夜不再失眠，\n二〇二七好事全都会准时到你身边！",
+      bday: "【推荐风格：EDM 电音 · 录约 15 秒】\n全宇宙最闪亮的主角今天又长大一岁，\n蛋糕许愿别客气、熬夜秃头全退散，\n祝你生日快乐，好运每天翻倍不打烊！",
+      love: "【推荐风格：Ballad 抒情 · 录约 18 秒】\n从路过的风到窗外的灯，每次想起你都变温柔，\n不用华丽辞藻，只想把这首用我声音唱的歌，\n轻轻存进我们下一个四季的回忆里。",
+      work: "【推荐风格：Pop 流行 · 录约 15 秒】\n年终复盘终于写完，PPT 已经存盘，\n今晚准点下班不回消息，火锅奶茶全安排，\n辛苦了一整年的自己，值得最好的掌声！"
+    };
+    function pickV(k, btn) {
+      document.querySelectorAll('#v-chips .chip').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('v-lyric').textContent = SCRIPTS[k];
+    }
+    pickV('ny', document.querySelector('#v-chips .chip'));
+  </script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AIOpsTerm — 零 Agent 跨 SSH 运维 ROI 计算器与架构传播图预览</title>
+  <meta name="description" content="为 aiopsterm.com 打造的零依赖中英双语 SSH/堡垒机排障 ROI 计算器组件与 1200×630 传播对比信息图。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AIOpsTerm — Agentless SSH &amp; Bastion AI Operations ROI Calculator" />
+  <meta property="og:description" content="零远端 Agent 跨 SSH/JumpServer 排障、多 Coding Agent 收件箱与飞书/Telegram 远程运维 ROI 实时测算。" />
+  <meta property="og:image" content="https://dreamt-deer-waking-fish.github.io/novadev-studio/preview2-aiopsterm/assets/aiopsterm-roi-1200x630.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root { --bg: #070b12; --card: #0f172a; --card2: #162235; --border: rgba(45,212,191,0.26); --text: #f8fafc; --muted: #94a3b8; --teal: #14b8a6; --mint: #2dd4bf; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    .preview-bar {
+      position: sticky; top: 0; z-index: 50; background: #072624; border-bottom: 1px solid rgba(45,212,191,0.45);
+      padding: 10px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px;
+    }
+    .preview-bar .tag { background: rgba(20,184,166,0.24); color: #5eead4; padding: 3px 10px; border-radius: 999px; font-weight: 800; margin-right: 8px; }
+    .cta-btn { background: var(--teal); color: #042f2e; font-weight: 900; padding: 8px 16px; border-radius: 8px; display: inline-block; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    .hero { text-align: center; padding: 44px 0 28px; }
+    h1 { font-size: clamp(28px, 4.6vw, 44px); font-weight: 900; line-height: 1.2; margin-bottom: 12px; }
+    h1 span { color: var(--mint); }
+    .sub { color: var(--muted); max-width: 720px; margin: 0 auto 18px; font-size: 16px; }
+    .lang-bar { display: inline-flex; background: #1e293b; border-radius: 999px; padding: 4px; gap: 4px; }
+    .lbtn { border: none; background: transparent; padding: 6px 16px; border-radius: 999px; font-weight: 700; cursor: pointer; font-size: 13px; color: #94a3b8; }
+    .lbtn.active { background: var(--teal); color: #042f2e; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 26px; margin-bottom: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-bottom: 20px; }
+    label { display: block; font-size: 13.5px; font-weight: 700; color: #cbd5e1; margin-bottom: 6px; }
+    input[type="range"] { width: 100%; accent-color: #14b8a6; }
+    .stat { background: var(--card2); border: 1px solid rgba(45,212,191,0.2); border-radius: 14px; padding: 18px; }
+    .stat-l { font-size: 12.5px; color: var(--muted); }
+    .stat-v { font-size: 28px; font-weight: 900; color: var(--mint); margin-top: 6px; }
+    .img-full { width: 100%; border-radius: 14px; border: 1px solid var(--border); display: block; margin-top: 12px; }
+    pre { background: #020617; border: 1px solid rgba(45,212,191,0.28); border-radius: 12px; padding: 14px; overflow-x: auto; font-size: 12.5px; color: #99f6e4; font-family: Consolas, monospace; margin-top: 10px; }
+    footer { padding: 34px 0 46px; text-align: center; color: #64748b; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="preview-bar">
+    <div><span class="tag">官网转化组件预览</span> 为 <strong>AIOpsTerm (aiopsterm.com)</strong> 打造的零依赖双语「免 Agent 跨 SSH 运维 ROI 计算器」</div>
+    <a class="cta-btn" href="https://xiaostarfire.com/creators/novadev-studio/products/custom2-aiopsterm-kit/" target="_blank" rel="noopener">获取完整嵌入式 JS + 对比信息图包 (¥299) →</a>
+  </div>
+
+  <div class="container">
+    <section class="hero">
+      <h1 id="ao-h1">免装远端 Agent 跨 SSH 排障，<span>运维团队一年省多少工时？</span></h1>
+      <p class="sub">
+        专为 <code>aiopsterm.com</code> 企业/团队决策者打造的嵌入式互动 ROI 组件——拖动服务器规模与每周故障频次，直观量化零远端守护进程 + 多 Coding Agent 收件箱带来的排障提效与安全审计红利。
+      </p>
+      <div class="lang-bar">
+        <button class="lbtn active" id="l-zh" onclick="setLang('zh')">简体中文</button>
+        <button class="lbtn" id="l-en" onclick="setLang('en')">English</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="grid-3">
+        <div>
+          <label>管理的 SSH / JumpServer 节点数：<strong id="ao-srv-lbl" style="color:var(--mint);">60 台节点</strong></label>
+          <input type="range" min="10" max="500" step="10" value="60" oninput="AIOpsCalc.servers=+this.value;AIOpsCalc.render();" />
+        </div>
+        <div>
+          <label>每周跨机排障 / 变更次数：<strong id="ao-inc-lbl" style="color:var(--mint);">12 次/周</strong></label>
+          <input type="range" min="2" max="60" step="2" value="12" oninput="AIOpsCalc.incidents=+this.value;AIOpsCalc.render();" />
+        </div>
+        <div>
+          <label>参与值班的 SRE / 开发人数：<strong id="ao-eng-lbl" style="color:var(--mint);">4 人</strong></label>
+          <input type="range" min="1" max="30" step="1" value="4" oninput="AIOpsCalc.engineers=+this.value;AIOpsCalc.render();" />
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="stat"><div class="stat-l">预计每月节省排障与维护工时</div><div class="stat-v" id="ao-hrs"></div></div>
+        <div class="stat"><div class="stat-l">等效年度团队成本节约</div><div class="stat-v" style="color:#38bdf8;" id="ao-save"></div></div>
+        <div class="stat"><div class="stat-l">生产服务器侵入性风险</div><div class="stat-v" style="color:#fff;font-size:22px;margin-top:10px;" id="ao-daemons"></div></div>
+      </div>
+      <p id="ao-breakdown" style="font-size:14px;color:#cbd5e1;"></p>
+      <div style="margin-top:16px;">
+        <a class="cta-btn" href="https://aiopsterm.com" target="_blank" rel="noopener">前往 aiopsterm.com 免费下载 v0.1.5 →</a>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="font-size:20px;font-weight:900;margin-bottom:6px;">配套 1200×630 传播对比信息图 &amp; 零依赖嵌入代码</h2>
+      <img class="img-full" src="assets/aiopsterm-roi-1200x630.png" alt="AIOpsTerm Agentless Operations Infographic" />
+      <pre>&lt;!-- 零第三方依赖 (&lt; 3 KB)，可直接嵌入 aiopsterm.com/compare 或首页 --&gt;
+&lt;div id="aiopsterm-roi-widget" data-lang="zh"&gt;&lt;/div&gt;
+&lt;script src="/assets/js/aiopsterm-roi.js" defer&gt;&lt;/script&gt;</pre>
+    </section>
+  </div>
+
+  <footer>Demo-First Conversion Widget Preview for AIOpsTerm (aiopsterm.com) · NovaDev Studio · novadev.works@tutamail.com</footer>
+  <script src="aiopsterm-roi.js"></script>
+  <script>
+    function setLang(l) {
+      AIOpsCalc.lang = l;
+      document.getElementById('l-zh').classList.toggle('active', l === 'zh');
+      document.getElementById('l-en').classList.toggle('active', l === 'en');
+      document.getElementById('ao-h1').innerHTML = l === 'zh'
+        ? '免装远端 Agent 跨 SSH 排障，<span>运维团队一年省多少工时？</span>'
+        : 'Agentless SSH &amp; Bastion AI Ops: <span>Estimate Annual Team ROI</span>';
+      AIOpsCalc.render();
+    }
+    AIOpsCalc.render();
+  </script>
+</body>
+</html>

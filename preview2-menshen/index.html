@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>menshen (门神) — OG 社交分享卡修复 &amp; config.toml 交互式路由生成器预览</title>
+  <meta name="description" content="为 jiacai2050.github.io/menshen/ 补齐完整 Open Graph / Twitter Card 社交分享图与交互式 config.toml 权重容灾路由配置生成器。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="menshen (门神) — 本地优先 AI 网关 · 统一密钥管理与自动容灾路由" />
+  <meta property="og:description" content="单 Go 二进制本地优先 AI 网关：密钥不出本机，glob 权重路由与 429 自动容灾，多 Agent 会话跨工具同步。" />
+  <meta property="og:image" content="https://dreamt-deer-waking-fish.github.io/novadev-studio/preview2-menshen/assets/og-menshen-1200x630.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root { --bg: #09090b; --card: #141418; --card2: #1c1c22; --border: rgba(251,146,60,0.26); --text: #fafafa; --muted: #a1a1aa; --orange: #f97316; --amber: #fdba74; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; }
+    a { color: inherit; text-decoration: none; }
+    .preview-bar {
+      position: sticky; top: 0; z-index: 50; background: #261207; border-bottom: 1px solid rgba(251,146,60,0.45);
+      padding: 10px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px;
+    }
+    .preview-bar .tag { background: rgba(249,115,22,0.26); color: #fdba74; padding: 3px 10px; border-radius: 999px; font-weight: 800; margin-right: 8px; }
+    .cta-btn { background: var(--orange); color: #fff; font-weight: 800; padding: 8px 16px; border-radius: 8px; display: inline-block; }
+    .container { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+    .hero { text-align: center; padding: 44px 0 28px; }
+    h1 { font-size: clamp(28px, 4.6vw, 44px); font-weight: 900; line-height: 1.2; margin-bottom: 12px; }
+    h1 span { color: #fb923c; }
+    .sub { color: var(--muted); max-width: 720px; margin: 0 auto 22px; font-size: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 24px; margin-bottom: 24px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 16px; }
+    label { display: block; font-size: 13px; font-weight: 700; color: #e4e4e7; margin-bottom: 6px; }
+    select, input[type="text"] { width: 100%; padding: 10px 12px; border-radius: 10px; background: #09090b; border: 1px solid rgba(255,255,255,0.16); color: #fff; font-size: 14px; font-family: inherit; }
+    input[type="range"] { width: 100%; accent-color: #f97316; }
+    pre { background: #050507; border: 1px solid rgba(251,146,60,0.28); border-radius: 12px; padding: 16px; overflow-x: auto; font-size: 13px; color: #fde68a; font-family: Consolas, monospace; line-height: 1.65; }
+    .btn-sm { background: rgba(249,115,22,0.2); border: 1px solid var(--orange); color: #fdba74; padding: 7px 14px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 13px; }
+    .tbtn { padding: 9px 16px; border-radius: 10px; border: 1px solid var(--border); background: #141418; color: var(--muted); font-weight: 700; cursor: pointer; font-size: 13.5px; }
+    .tbtn.active { background: rgba(249,115,22,0.22); border-color: #fb923c; color: #fff; }
+    .broken { height: 170px; border: 2px dashed rgba(248,113,113,0.45); border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fca5a5; text-align: center; padding: 14px; font-size: 13.5px; background: rgba(127,29,29,0.16); margin-bottom: 10px; }
+    .img-full { width: 100%; border-radius: 12px; border: 1px solid var(--border); display: block; margin-bottom: 10px; }
+    footer { padding: 34px 0 46px; text-align: center; color: #71717a; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <div class="preview-bar">
+    <div><span class="tag">LIVE 升级预览</span> 为 <strong>menshen (门神)</strong> 补齐缺失的全部 Open Graph 标签 + 互动式 <code>config.toml</code> 路由生成器</div>
+    <a class="cta-btn" href="https://xiaostarfire.com/creators/novadev-studio/products/custom2-menshen-kit/" target="_blank" rel="noopener">获取无水印 1200×630 OG 图 + 组件源码包 (¥199) →</a>
+  </div>
+
+  <div class="container">
+    <section class="hero">
+      <h1>为 <span>menshen (门神)</span> 补齐社交分享卡与可视化配置向导</h1>
+      <p class="sub">
+        实测今天（2026-12-13）<code>jiacai2050.github.io/menshen/</code> 尚未配置任何 <code>og:*</code> 与 <code>twitter:*</code> 标签（<code>OG: []</code>），导致 V2EX / X / 微信转发无法展示预览卡片；同时官网缺少让新手 30 秒生成本地 <code>config.toml</code> 的交互向导。
+      </p>
+    </section>
+
+    <section class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+        <h2 style="font-size:22px;font-weight:900;">① 交互式 <code>config.toml</code> 权重容灾路由生成器（可直接嵌入官网 Quick Start）</h2>
+        <button class="btn-sm" onclick="copyToml()">复制 config.toml</button>
+      </div>
+      <div class="grid-3">
+        <div>
+          <label>主路由匹配规则 (Glob Pattern)</label>
+          <select id="m-glob" onchange="genToml()">
+            <option value="claude-*">claude-* (Claude Code / Anthropic SDK)</option>
+            <option value="gpt-*">gpt-* (Cursor / OpenAI SDK)</option>
+            <option value="gemini-*">gemini-* (Gemini CLI / Google AI)</option>
+            <option value="*">* (全局兜底路由)</option>
+          </select>
+        </div>
+        <div>
+          <label>主上游提供方 (Primary Provider)</label>
+          <select id="m-pri" onchange="genToml()">
+            <option value="anthropic">Anthropic Official</option>
+            <option value="openai">OpenAI Official</option>
+            <option value="deepseek">DeepSeek API</option>
+            <option value="openrouter">OpenRouter</option>
+          </select>
+        </div>
+        <div>
+          <label>冷备容灾提供方 (Cold Fallback)</label>
+          <select id="m-fb" onchange="genToml()">
+            <option value="openrouter">OpenRouter (自动 429 切换)</option>
+            <option value="bedrock">AWS Bedrock</option>
+            <option value="vertex">Google Vertex AI</option>
+            <option value="ollama">本地 Ollama (离线保底)</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div>
+          <label>主节点流量权重：<strong id="m-w-lbl" style="color:#fb923c;">80% 主 / 20% 副</strong></label>
+          <input type="range" id="m-weight" min="50" max="100" step="10" value="80" oninput="genToml()" />
+        </div>
+        <div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding-top:18px;">
+          <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;margin:0;"><input type="checkbox" id="m-hedge" checked onchange="genToml()" /> 启用 429/5xx 自动重试与请求对冲</label>
+          <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;margin:0;"><input type="checkbox" id="m-sync" checked onchange="genToml()" /> 跨 Agent 会话同步</label>
+        </div>
+      </div>
+      <pre id="toml-out"></pre>
+    </section>
+
+    <section class="card">
+      <div style="display:flex;justify-content:center;gap:12px;margin-bottom:18px;flex-wrap:wrap;">
+        <button class="tbtn" id="btn-b" onclick="setSim('b')">修复前：当前缺失全部 og:* 标签</button>
+        <button class="tbtn active" id="btn-a" onclick="setSim('a')">修复后：1200×630 门神网关分享卡</button>
+      </div>
+      <div class="grid-2">
+        <div style="background:#0c0c10;border:1px solid rgba(255,255,255,0.12);border-radius:14px;padding:16px;">
+          <div id="sim-b" style="display:none;"><div class="broken"><strong>OG: [] — 未检测到任何 Open Graph 标签</strong><span style="margin-top:6px;">转发至 V2EX / X / 微信 / Discord 时无封面图与摘要预览</span></div></div>
+          <div id="sim-a"><img class="img-full" src="assets/og-menshen-1200x630.png" alt="menshen 1200x630 OG Card" /></div>
+          <div style="font-size:15px;font-weight:800;">menshen (门神) | Your AI traffic, under your control</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:4px;">jiacai2050.github.io/menshen · 单 Go 二进制本地优先 AI 网关</div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <strong style="font-size:16px;">② 30 秒粘贴进官网 &lt;head&gt; 的完整 OG 补丁</strong>
+            <button class="btn-sm" onclick="copyMeta()">复制代码</button>
+          </div>
+          <pre id="meta-out">&lt;meta property="og:type" content="website" /&gt;
+&lt;meta property="og:title" content="menshen (门神) — Your AI traffic, under your control" /&gt;
+&lt;meta property="og:description" content="Local-first AI gateway in one Go binary: local TOML keys, weighted 429 failover routing, and cross-agent session sync." /&gt;
+&lt;meta property="og:image" content="https://jiacai2050.github.io/menshen/og-menshen-1200x630.png" /&gt;
+&lt;meta property="og:image:width" content="1200" /&gt;
+&lt;meta property="og:image:height" content="630" /&gt;
+&lt;meta name="twitter:card" content="summary_large_image" /&gt;
+&lt;meta name="twitter:image" content="https://jiacai2050.github.io/menshen/og-menshen-1200x630.png" /&gt;</pre>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>Demo-First Preview for menshen (jiacai2050.github.io/menshen/) · NovaDev Studio · novadev.works@tutamail.com</footer>
+  <script>
+    function genToml() {
+      const glob = document.getElementById('m-glob').value;
+      const pri = document.getElementById('m-pri').value;
+      const fb = document.getElementById('m-fb').value;
+      const w = Number(document.getElementById('m-weight').value);
+      const hedge = document.getElementById('m-hedge').checked;
+      const sync = document.getElementById('m-sync').checked;
+      document.getElementById('m-w-lbl').textContent = `${w}% 主 / ${100 - w}% 备`;
+      document.getElementById('toml-out').textContent =
+`# ~/.menshen/config.toml (Local-first — keys never leave your machine)
+[server]
+listen = "127.0.0.1:8787"
+local_token = "ms_local_change_me"
+session_sync = ${sync}
+
+[providers.${pri}]
+api_key_env = "${pri.toUpperCase()}_API_KEY"
+weight = ${w}
+
+[providers.${fb}]
+api_key_env = "${fb.toUpperCase()}_API_KEY"
+weight = ${100 - w}
+
+[routes."${glob}"]
+primary = ["${pri}"]
+fallback = ["${fb}"]
+retry_status = [429, 502, 503]
+request_hedging = ${hedge}`;
+    }
+    function copyToml() { navigator.clipboard.writeText(document.getElementById('toml-out').textContent); alert('已复制 config.toml 模板！'); }
+    function copyMeta() { navigator.clipboard.writeText(document.getElementById('meta-out').textContent); alert('已复制 OG Meta 补丁！'); }
+    function setSim(m) {
+      document.getElementById('btn-b').classList.toggle('active', m === 'b');
+      document.getElementById('btn-a').classList.toggle('active', m === 'a');
+      document.getElementById('sim-b').style.display = m === 'b' ? 'block' : 'none';
+      document.getElementById('sim-a').style.display = m === 'a' ? 'block' : 'none';
+    }
+    genToml();
+  </script>
+</body>
+</html>
