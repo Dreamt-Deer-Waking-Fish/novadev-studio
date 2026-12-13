@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>llmx.tw — 95% Off Token Savings Calculator &amp; OpenGraph / GEO Rescue Preview</title>
+  <meta name="description" content="Fixes llmx.tw's missing og:image, twitter:card, JSON-LD, and llms.txt + adds a <4KB interactive Buyer Savings &amp; Supplier Payout calculator for llmx.tw/pricing." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="llmx: Claude and Codex at 95% off, or get paid for your spare plan" />
+  <meta property="og:description" content="Rent spare Claude Code &amp; Codex capacity at 95% off ($5.49 vs $109.82 per 100M tokens) or earn ~$82/mo sharing unused capacity over E2E encrypted TLS." />
+  <meta property="og:image" content="https://dreamt-deer-waking-fish.github.io/novadev-studio/preview3-llmx/assets/og-llmx-1200x630.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://dreamt-deer-waking-fish.github.io/novadev-studio/preview3-llmx/assets/og-llmx-1200x630.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "llmx",
+    "url": "https://llmx.tw",
+    "applicationCategory": "DeveloperApplication",
+    "description": "Drop-in Anthropic & OpenAI compatible model gateway offering Claude and Codex tokens at 95% off standard API rates, with E2E encrypted TLS forwarding.",
+    "offers": { "@type": "Offer", "price": "5.00", "priceCurrency": "USD", "description": "$5 free starter credit, 95% off standard provider API token pricing" }
+  }
+  </script>
+  <style>
+    :root { --bg:#070b14; --card:#0f172a; --card2:#1e293b; --border:rgba(52,211,153,0.28); --text:#f8fafc; --muted:#94a3b8; --accent:#10b981; --accent2:#34d399; --sky:#38bdf8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:system-ui,-apple-system,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    a { color:inherit; text-decoration:none; }
+    .preview-bar { position:sticky; top:0; z-index:50; background:#06231c; border-bottom:1px solid rgba(52,211,153,0.45); padding:10px 20px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; font-size:13px; }
+    .preview-bar .tag { background:rgba(16,185,129,0.24); color:#6ee7b7; padding:3px 10px; border-radius:999px; font-weight:800; margin-right:8px; }
+    .cta-btn { background:var(--accent); color:#042016; font-weight:900; padding:9px 18px; border-radius:8px; display:inline-block; }
+    .container { max-width:1020px; margin:0 auto; padding:0 20px; }
+    .hero { text-align:center; padding:42px 0 24px; }
+    h1 { font-size:clamp(28px,4.5vw,44px); font-weight:900; line-height:1.18; margin-bottom:12px; }
+    h1 span { color:var(--accent2); }
+    .sub { color:var(--muted); max-width:740px; margin:0 auto 18px; font-size:15.5px; }
+    .pills { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-bottom:16px; }
+    .lang-bar { display:inline-flex; background:var(--card2); border-radius:999px; padding:4px; gap:4px; }
+    .lbtn { border:none; background:transparent; padding:7px 16px; border-radius:999px; font-weight:700; cursor:pointer; font-size:13px; color:#94a3b8; }
+    .lbtn.active { background:var(--accent); color:#042016; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:26px; margin-bottom:24px; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; margin-bottom:20px; }
+    label { display:block; font-size:13.5px; font-weight:700; color:#e2e8f0; margin-bottom:8px; }
+    select { width:100%; background:#070b14; color:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-size:14px; }
+    input[type="range"] { width:100%; accent-color:#10b981; }
+    .bar-row { margin-bottom:16px; }
+    .bar-top { display:flex; justify-content:space-between; font-size:14.5px; font-weight:700; margin-bottom:6px; gap:10px; }
+    .track { height:22px; background:var(--card2); border-radius:8px; overflow:hidden; }
+    .fill { height:100%; border-radius:8px; }
+    .summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin-top:20px; padding-top:18px; border-top:1px solid rgba(148,163,184,0.16); }
+    .s-box { background:var(--card2); border-radius:14px; padding:16px; }
+    .s-l { font-size:12.5px; color:var(--muted); }
+    .s-v { font-size:26px; font-weight:900; color:var(--accent2); margin-top:4px; font-family:Consolas,monospace; }
+    .audit-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin-top:14px; }
+    .aud { background:rgba(30,41,59,0.55); border:1px solid rgba(148,163,184,0.2); border-radius:12px; padding:14px; font-size:13.5px; }
+    .bad { color:#f87171; font-weight:800; } .good { color:#34d399; font-weight:800; }
+    .img-full { width:100%; border-radius:14px; border:1px solid var(--border); display:block; margin-top:14px; }
+    pre { background:#04070e; border:1px solid var(--border); border-radius:12px; padding:14px; overflow-x:auto; font-size:12.5px; color:#6ee7b7; font-family:Consolas,monospace; margin-top:12px; }
+    footer { padding:32px 0 46px; text-align:center; color:#64748b; font-size:13px; }
+  </style>
+</head>
+<body>
+  <div class="preview-bar">
+    <div><span class="tag">LIVE AUDIT + CONVERSION UPGRADE</span> Built for <strong>llmx.tw</strong> — Missing OG/Twitter/JSON-LD/llms.txt Fix + Dual-Mode Token Calculator</div>
+    <a class="cta-btn" href="https://xiaostarfire.com/creators/novadev-studio/products/custom3-llmx-kit/" target="_blank" rel="noopener">Get Production Kit (¥299 / ~$42 · Click EN for Stripe) →</a>
+  </div>
+
+  <div class="container">
+    <section class="hero">
+      <h1 id="llmx-h1">Calculate Your <span>95% Token Savings</span> or Spare-Plan Payout</h1>
+      <p class="sub">Audited <code>llmx.tw</code> on Dec 13, 2026: found missing <code>&lt;html lang&gt;</code>, missing <code>og:image</code>, missing <code>twitter:card</code>, missing <code>JSON-LD</code>, and 404 <code>/llms.txt</code> — plus built this &lt;4 KB drop-in Buyer/Supplier calculator for <code>llmx.tw/pricing</code>.</p>
+      <div class="pills">
+        <div class="lang-bar">
+          <button class="lbtn active" id="m-buy" onclick="setMode('buyer')"><span id="llmx-tab-buy">Buyer Mode (Rent Capacity)</span></button>
+          <button class="lbtn" id="m-sup" onclick="setMode('supplier')"><span id="llmx-tab-sup">Supplier Mode (Earn from Spare Plan)</span></button>
+        </div>
+        <div class="lang-bar">
+          <button class="lbtn active" id="l-en" onclick="setLang('en')">English</button>
+          <button class="lbtn" id="l-zh" onclick="setLang('zh')">简体中文</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="grid-2">
+        <div>
+          <label for="model-sel">Model Pricing Profile (Live <code>llmx.tw/pricing</code> Rates):</label>
+          <select id="model-sel" onchange="LLMXCalc.model=this.value;">
+            <option value="claude_code">Claude Code Mix (100M = $109.82 API → $5.49 llmx)</option>
+            <option value="gpt63_astra">GPT 6.3 Astra ($8/$40 API → $0.40/$2.00 llmx)</option>
+            <option value="gpt62_sol">GPT 6.2 Sol ($2/$10 API → $0.10/$0.50 llmx)</option>
+          </select>
+        </div>
+        <div>
+          <label><span id="llmx-vol-lbl">Monthly Token Volume:</span> <strong id="llmx-vol-val" style="color:var(--accent2);">250M tokens / mo</strong></label>
+          <input type="range" min="50" max="3000" step="50" value="250" oninput="LLMXCalc.millions=+this.value;" />
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px;"><span>50M</span><span>100M Benchmark</span><span>3B (Supplier ~$82/mo)</span></div>
+        </div>
+      </div>
+
+      <div class="bar-row">
+        <div class="bar-top"><span id="llmx-api-lbl"></span><span id="llmx-api-cost" style="color:#f87171;"></span></div>
+        <div class="track"><div id="llmx-api-bar" class="fill" style="background:linear-gradient(90deg,#ef4444,#f97316);"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-top" style="color:var(--accent2);"><span id="llmx-ours-lbl"></span><span id="llmx-ours-cost"></span></div>
+        <div class="track"><div id="llmx-ours-bar" class="fill" style="background:linear-gradient(90deg,#10b981,#34d399);"></div></div>
+      </div>
+
+      <div class="summary">
+        <div class="s-box"><div class="s-l" id="llmx-k1-l"></div><div class="s-v" id="llmx-k1-v"></div></div>
+        <div class="s-box"><div class="s-l" id="llmx-k2-l"></div><div class="s-v" style="color:var(--sky);" id="llmx-k2-v"></div></div>
+        <div class="s-box" style="display:flex;align-items:center;"><a class="cta-btn" href="https://llmx.tw/signup" target="_blank" rel="noopener">Start with $5 Free Credit →</a></div>
+      </div>
+      <p id="llmx-note" style="font-size:13px;color:var(--muted);margin-top:14px;"></p>
+    </section>
+
+    <section class="card">
+      <h2 style="font-size:20px;font-weight:900;">Live Audit Fixes Included (OG Card + Meta Patch + <code>llms.txt</code>)</h2>
+      <div class="audit-grid">
+        <div class="aud"><div class="bad">BEFORE (Live Dec 13)</div>No <code>og:image</code>, no <code>twitter:card</code>, no <code>JSON-LD</code>, 404 <code>/llms.txt</code> — blank links on X, V2EX, WeChat &amp; Ruanyf Weekly.</div>
+        <div class="aud"><div class="good">AFTER (Ready in ZIP)</div>1200×630 high-contrast PNG card, copy-paste <code>&lt;head&gt;</code> patch, <code>SoftwareApplication</code> schema, and AI-crawler <code>llms.txt</code>.</div>
+      </div>
+      <img class="img-full" src="assets/og-llmx-1200x630.png" alt="llmx.tw 95% off OpenGraph comparison card" />
+      <pre>&lt;!-- Paste into &lt;head&gt; of https://llmx.tw/ --&gt;
+&lt;meta property="og:type" content="website" /&gt;
+&lt;meta property="og:title" content="llmx: Claude and Codex at 95% off, or get paid for your spare plan" /&gt;
+&lt;meta property="og:description" content="Rent spare Claude Code &amp; Codex capacity at 95% off ($5.49 vs $109.82 per 100M tokens) with E2E encrypted TLS." /&gt;
+&lt;meta property="og:image" content="https://llmx.tw/og-llmx-1200x630.png" /&gt;
+&lt;meta property="og:image:width" content="1200" /&gt;&lt;meta property="og:image:height" content="630" /&gt;
+&lt;meta name="twitter:card" content="summary_large_image" /&gt;</pre>
+    </section>
+  </div>
+
+  <footer>Demo-First Upgrade Preview for llmx.tw · NovaDev Studio · novadev.works@tutamail.com · International buyers: click EN (top-right) on checkout for Stripe Credit/Debit Card</footer>
+  <script src="llmx-calculator.js"></script>
+  <script>
+    function setMode(m){ LLMXCalc.mode=m; document.getElementById('m-buy').classList.toggle('active',m==='buyer'); document.getElementById('m-sup').classList.toggle('active',m==='supplier'); }
+    function setLang(l){ LLMXCalc.lang=l; document.getElementById('l-en').classList.toggle('active',l==='en'); document.getElementById('l-zh').classList.toggle('active',l==='zh'); }
+  </script>
+</body>
+</html>

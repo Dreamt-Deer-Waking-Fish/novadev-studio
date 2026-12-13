@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bank Statement Formatter 中文 /zh/ 落地页 &amp; 按页点数省时计算器预览</title>
+  <meta name="description" content="专为跨境电商财务、海外报税与留学生打造的银行对账单 PDF 转 Excel/CSV 中文落地页 + 按页永不过期额度计算器预览。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Bank Statement Formatter — 海外银行 PDF 对账单 10 秒转 Excel（永不过期点卡）" />
+  <meta property="og:description" content="Chase / BoA / HSBC / Wise / Mercury PDF 对账单本地零上传转换，3 页免费体验，按页买断 $6.99 起永不过期。" />
+  <meta property="og:image" content="https://dreamt-deer-waking-fish.github.io/novadev-studio/preview3-bankstmt/assets/bankstmt-zh-roi-1200x630.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root { --bg:#07131c; --card:#0f1d2b; --card2:#16293d; --border:rgba(45,212,191,0.3); --text:#f8fafc; --muted:#94a3b8; --teal:#14b8a6; --mint:#2dd4bf; --grn:#34d399; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'PingFang SC','Microsoft YaHei',system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    a { color:inherit; text-decoration:none; }
+    .preview-bar { position:sticky; top:0; z-index:50; background:#09252d; border-bottom:1px solid rgba(45,212,191,0.45); padding:10px 20px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; font-size:13px; }
+    .preview-bar .tag { background:rgba(20,184,166,0.22); color:#5eead4; padding:3px 10px; border-radius:999px; font-weight:800; margin-right:8px; }
+    .cta-btn { background:var(--teal); color:#042023; font-weight:900; padding:9px 18px; border-radius:8px; display:inline-block; }
+    .container { max-width:1020px; margin:0 auto; padding:0 20px; }
+    .hero { text-align:center; padding:42px 0 24px; }
+    h1 { font-size:clamp(26px,4.3vw,42px); font-weight:900; line-height:1.2; margin-bottom:12px; }
+    h1 span { color:var(--mint); }
+    .sub { color:var(--muted); max-width:740px; margin:0 auto 16px; font-size:15.5px; }
+    .lang-bar { display:inline-flex; background:var(--card2); border-radius:999px; padding:4px; gap:4px; }
+    .lbtn { border:none; background:transparent; padding:7px 16px; border-radius:999px; font-weight:700; cursor:pointer; font-size:13px; color:#94a3b8; }
+    .lbtn.active { background:var(--teal); color:#042023; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:26px; margin-bottom:24px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:18px; margin-bottom:20px; }
+    label { display:block; font-size:13.5px; font-weight:700; color:#e2e8f0; margin-bottom:8px; }
+    input[type="range"] { width:100%; accent-color:#2dd4bf; }
+    .summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(195px,1fr)); gap:14px; margin-top:18px; padding-top:18px; border-top:1px solid rgba(148,163,184,0.16); }
+    .s-box { background:var(--card2); border-radius:14px; padding:16px; }
+    .s-l { font-size:12.5px; color:var(--muted); }
+    .s-v { font-size:24px; font-weight:900; color:var(--mint); margin-top:4px; font-family:Consolas,monospace; }
+    .faq { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; margin-top:14px; }
+    .fq { background:rgba(22,41,61,0.7); border:1px solid rgba(45,212,191,0.2); border-radius:12px; padding:16px; }
+    .fq strong { display:block; color:#99f6e4; margin-bottom:6px; font-size:15px; }
+    .fq p { font-size:13.5px; color:var(--muted); }
+    .img-full { width:100%; border-radius:14px; border:1px solid var(--border); display:block; margin-top:14px; }
+    footer { padding:32px 0 46px; text-align:center; color:#64748b; font-size:13px; }
+  </style>
+</head>
+<body>
+  <div class="preview-bar">
+    <div><span class="tag">/ZH/ 中文落地页 + 点卡计算器预览</span> 为 <strong>Bank Statement Formatter (bankstatementformatter.com)</strong> 定制</div>
+    <a class="cta-btn" href="https://xiaostarfire.com/creators/novadev-studio/products/custom3-bankstmt-kit/" target="_blank" rel="noopener">获取完整 /zh/ 源码 + 计算器 + 双语 OG 图 (¥299) →</a>
+  </div>
+
+  <div class="container">
+    <section class="hero">
+      <h1 id="bs-h1">海外银行 PDF 对账单 <span>10 秒转规范 Excel</span> — 永不过期，告别按月续费</h1>
+      <p class="sub" id="bs-sub">专为跨境电商财务、留学生签证与海外报税人群定制的 /zh/ 中文落地页 + 按页买断计算器。</p>
+      <div class="lang-bar">
+        <button class="lbtn active" id="l-zh" onclick="setLang('zh')">简体中文 (/zh/)</button>
+        <button class="lbtn" id="l-en" onclick="setLang('en')">English</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="grid-3">
+        <div>
+          <label>数字原生 PDF 对账单页数：<strong id="bs-dig-val" style="color:var(--mint);">60 页</strong></label>
+          <input type="range" min="0" max="400" step="5" value="60" oninput="BankStmtCalc.digPages=+this.value;" />
+        </div>
+        <div>
+          <label>扫描/拍照 PDF 页数（AI OCR）：<strong id="bs-scan-val" style="color:var(--mint);">20 页</strong></label>
+          <input type="range" min="0" max="150" step="5" value="20" oninput="BankStmtCalc.scanPages=+this.value;" />
+        </div>
+        <div>
+          <label>财务/会计手工录入时薪估算：<strong id="bs-hr-val" style="color:var(--mint);">$35 / hr</strong></label>
+          <input type="range" min="15" max="120" step="5" value="35" oninput="BankStmtCalc.hourlyRate=+this.value;" />
+        </div>
+      </div>
+
+      <div class="summary">
+        <div class="s-box"><div class="s-l">所需永不过期额度</div><div class="s-v" id="bs-cr-need"></div></div>
+        <div class="s-box"><div class="s-l">最省钱点卡方案</div><div class="s-v" style="font-size:17px;color:#fde68a;" id="bs-rec-pack"></div></div>
+        <div class="s-box"><div class="s-l">预计节省手工录入时间</div><div class="s-v" style="color:var(--grn);" id="bs-hrs"></div></div>
+        <div class="s-box"><div class="s-l">净省人工成本</div><div class="s-v" style="color:var(--grn);" id="bs-net"></div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="font-size:20px;font-weight:900;">中文高频 SEO 场景 FAQ（跨境财务 / 报税 / 签证流水）</h2>
+      <div class="faq">
+        <div class="fq"><strong>支持哪些海外银行对账单？</strong><p>支持 Chase、Bank of America、Wells Fargo、HSBC、Wise、Mercury、Revolut、Payoneer 等标准英文日期/借贷/余额表格式 PDF，自动核对期初与期末余额。</p></div>
+        <div class="fq"><strong>财务流水上传云端会泄密吗？</strong><p>文本型数字 PDF 100% 在您的浏览器本地解析导出 Excel/CSV，文件不离开本机；仅当勾选模糊扫描件 AI OCR 时才按页调用视觉识别。</p></div>
+        <div class="fq"><strong>为什么比按月订阅工具更划算？</strong><p>报税与对账多为季度/年度低频刚需，Starter ($6.99/50点)、Standard ($12.99/150点)、Pro ($24.99/400点) 均永不过期，跨年照样能用。</p></div>
+      </div>
+      <img class="img-full" src="assets/bankstmt-zh-roi-1200x630.png" alt="Bank Statement Formatter 中文分享图" />
+    </section>
+  </div>
+
+  <footer>Demo-First /zh/ Localization &amp; ROI Picker Preview for Bank Statement Formatter · NovaDev Studio · novadev.works@tutamail.com · International buyers: click EN (top-right) on checkout for Stripe card</footer>
+  <script src="bankstmt-roi.js"></script>
+  <script>
+    function setLang(l){ BankStmtCalc.lang=l; document.getElementById('l-zh').classList.toggle('active',l==='zh'); document.getElementById('l-en').classList.toggle('active',l==='en'); }
+  </script>
+</body>
+</html>

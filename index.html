@@ -3,114 +3,341 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NovaDev Studio — 自动化工具、Agent RL 环境与极速微开发定制</title>
+  <title>NovaDev Studio — 6 款免费隐私工具 &amp; 24 小时一口价微工程商店 | 24h Fixed-Price Micro-Services</title>
+  <meta name="description" content="NovaDev Studio: 6 privacy-first open-source developer &amp; finance tools (BillWrapped 2026, InvoiceMerge v2, SciPlot Studio, Vault Wrapped, Dev Wrapped, RuleForge MCP) + 24h fixed-price micro-engineering services (¥99–¥299) and Harbor Agent RL environments." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="NovaDev Studio — 6 Free Privacy-First Tools &amp; 24h Fixed-Price Micro-Engineering" />
+  <meta property="og:description" content="Try BillWrapped 2026, InvoiceMerge v2, SciPlot Studio, Vault Wrapped, Dev Wrapped &amp; RuleForge MCP free. Order 24h fixed-price redraws, SaaS conversion packs &amp; interactive ROI calculators (WeChat / Alipay / EN Stripe)." />
+  <meta property="og:image" content="https://dreamt-deer-waking-fish.github.io/novadev-studio/assets/og-novadev-studio-1200x630.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://dreamt-deer-waking-fish.github.io/novadev-studio/assets/og-novadev-studio-1200x630.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "NovaDev Studio",
+    "url": "https://dreamt-deer-waking-fish.github.io/novadev-studio/",
+    "email": "novadev.works@tutamail.com",
+    "sameAs": [
+      "https://github.com/Dreamt-Deer-Waking-Fish",
+      "https://xiaostarfire.com/creators/novadev-studio/"
+    ],
+    "description": "Independent engineering studio building privacy-first local web tools, Harbor-format Agent RL environments, and 24-hour fixed-price SaaS conversion &amp; scientific visualization micro-services."
+  }
+  </script>
   <style>
-    :root { --bg: #0b1120; --card: #111827; --border: #1f2937; --text: #f3f4f6; --muted: #9ca3af; --accent: #3b82f6; --accent2: #10b981; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; }
-    .container { max-width: 1040px; margin: 0 auto; padding: 32px 20px; }
-    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 24px; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 12px; }
-    .brand { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+    :root {
+      --bg: #070c18; --card: #0f172a; --card2: #17233b; --border: rgba(148,163,184,0.2);
+      --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --accent2: #10b981; --amber: #fbbf24; --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 28px 20px 64px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 14px; }
+    .brand { font-size: 22px; font-weight: 900; letter-spacing: -0.4px; }
     .brand span { color: var(--accent); }
-    .badge { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: rgba(16,185,129,0.15); color: var(--accent2); border: 1px solid rgba(16,185,129,0.3); }
-    .hero { padding: 48px 0 36px; text-align: center; }
-    .hero h1 { font-size: 36px; line-height: 1.25; margin-bottom: 14px; }
-    .hero p { color: var(--muted); max-width: 680px; margin: 0 auto 24px; font-size: 16px; }
+    .hdr-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .badge { font-size: 12px; padding: 5px 12px; border-radius: 999px; background: rgba(16,185,129,0.14); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.38); font-weight: 700; }
+    .lang-toggle { display: inline-flex; background: var(--card2); border-radius: 999px; padding: 3px; border: 1px solid var(--border); }
+    .lbtn { border: none; background: transparent; color: var(--muted); padding: 5px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+    .lbtn.active { background: var(--accent); color: #051322; }
+    .hero { padding: 48px 0 32px; text-align: center; }
+    .hero h1 { font-size: clamp(30px, 4.8vw, 48px); font-weight: 900; line-height: 1.16; letter-spacing: -0.6px; margin-bottom: 14px; }
+    .hero h1 span { color: var(--accent); }
+    .hero p { color: var(--muted); max-width: 760px; margin: 0 auto 24px; font-size: 16px; }
     .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
-    .btn { display: inline-block; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 14px; cursor: pointer; border: none; }
-    .btn-primary { background: var(--accent); color: #fff; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 11px 20px; border-radius: 10px; font-weight: 800; font-size: 14px; cursor: pointer; border: none; transition: transform .15s; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: linear-gradient(90deg, #0284c7, #10b981); color: #fff; }
+    .btn-amber { background: var(--amber); color: #111827; }
     .btn-secondary { background: var(--card); color: var(--text); border: 1px solid var(--border); }
-    h2 { font-size: 22px; margin: 36px 0 16px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
-    .card h3 { font-size: 16px; margin-bottom: 8px; color: #fff; }
-    .card p { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
-    .price { font-size: 15px; font-weight: 700; color: var(--accent2); }
-    .tool-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-top: 16px; }
-    textarea { width: 100%; min-height: 120px; background: #030712; color: #e5e7eb; border: 1px solid var(--border); border-radius: 8px; padding: 12px; font-family: ui-monospace, monospace; font-size: 13px; margin: 10px 0; }
+    .btn-sm { padding: 8px 14px; font-size: 13px; border-radius: 8px; }
+    .pay-strip { margin: 22px auto 0; max-width: 820px; background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.3); border-radius: 12px; padding: 11px 18px; font-size: 13px; color: #bae6fd; }
+    .sec-hd { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px; margin: 44px 0 18px; }
+    .sec-hd h2 { font-size: 24px; font-weight: 900; }
+    .sec-hd .sub-k { font-size: 13.5px; color: var(--muted); }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; }
+    .card.hl { border-color: rgba(56,189,248,0.52); background: linear-gradient(180deg, rgba(14,32,58,0.9), rgba(15,23,42,0.95)); }
+    .pill-sm { display: inline-block; font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: rgba(56,189,248,0.14); color: #7dd3fc; margin-bottom: 10px; }
+    .pill-grn { background: rgba(16,185,129,0.16); color: #6ee7b7; }
+    .pill-amb { background: rgba(251,191,36,0.16); color: #fde68a; }
+    .card h3 { font-size: 18px; font-weight: 900; margin-bottom: 8px; color: #fff; }
+    .card p { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+    .price-row { display: flex; align-items: baseline; gap: 8px; margin-bottom: 14px; }
+    .price-big { font-size: 28px; font-weight: 900; color: #34d399; font-family: Consolas, monospace; }
+    .price-sub { font-size: 13px; color: var(--muted); }
+    .feat-ul { list-style: none; margin-bottom: 18px; font-size: 13.5px; color: #cbd5e1; }
+    .feat-ul li { padding: 4px 0; }
+    .feat-ul li::before { content: "✓ "; color: #34d399; font-weight: 900; }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+    .b2b-banner { margin-top: 20px; background: rgba(167,139,250,0.09); border: 1px solid rgba(167,139,250,0.34); border-radius: 16px; padding: 22px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+    .tool-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    textarea { width: 100%; min-height: 112px; background: #040812; color: #e2e8f0; border: 1px solid var(--border); border-radius: 10px; padding: 12px; font-family: Consolas, ui-monospace, monospace; font-size: 13px; margin: 10px 0; }
     .tool-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     label.chk { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
-    .stat { font-size: 12px; color: var(--accent2); margin-top: 8px; }
-    footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 13px; }
-    a { color: var(--accent); }
+    .stat { font-size: 12.5px; color: #34d399; margin-top: 8px; font-weight: 700; }
+    footer { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 13.5px; }
+    footer a { color: var(--accent); font-weight: 700; }
+    [data-en] { display: none; }
+    body.en [data-zh] { display: none; }
+    body.en [data-en] { display: revert; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <div class="brand">NovaDev <span>Studio</span></div>
-      <div class="badge">先验货后付款 · 微信 / 支付宝直结</div>
+      <div class="hdr-right">
+        <div class="badge" data-zh>24h 极速交付 · 微信 / 支付宝 / 国际 Stripe 卡直付</div>
+        <div class="badge" data-en>24h Fixed-Price Delivery · WeChat / Alipay / Stripe Card</div>
+        <div class="lang-toggle">
+          <button class="lbtn active" id="btn-zh" onclick="setLang('zh')">简体中文</button>
+          <button class="lbtn" id="btn-en" onclick="setLang('en')">English</button>
+        </div>
+      </div>
     </header>
 
     <section class="hero">
-      <h1>极速交付高可靠工程代码、自动化脚本与 Agent RL 环境</h1>
-      <p>专注 Python 数据工程、Three.js 3D 交互场景、标准 Harbor Agent RL 环境构建与轻量 Web 工具定制。24 小时内交付可运行 Demo，验收满意后再结算。</p>
+      <h1 data-zh>6 款零上传免费开源工具 &amp; <span>24 小时一口价</span>微工程商店</h1>
+      <h1 data-en>6 Free Privacy-First Tools &amp; <span>24h Fixed-Price</span> Micro-Engineering</h1>
+      <p data-zh>全部产品与定制交付坚持零外部 CDN、100% 端侧隐私与透明定价。免费体验我们的 6 款热门工具，或直接下单 24 小时极速科研绘图、独立 SaaS 转化精修与互动计算器定制。</p>
+      <p data-en>Zero-CDN, privacy-first open-source tools and rapid fixed-price engineering shipped in 24 hours. Use our 6 live tools free, or book an express conversion pack, ROI calculator widget, scientific redraw, or Harbor RL environment pilot.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://dreamt-deer-waking-fish.github.io/invoice-merge/" target="_blank">🔥 免费在线：发票合合（年底报销 A4 拼版 + 查重）</a>
-        <a class="btn btn-secondary" href="https://xiaostarfire.com/creators/novadev-studio/products/invoice-merge-pro-v1/" target="_blank">发票合合 Pro 离线包 (¥9.90)</a>
-        <a class="btn btn-secondary" href="https://xiaostarfire.com/creators/novadev-studio/products/excel-merge-reconcile-gui-v1/" target="_blank">多表 Excel 核对器 GUI (¥19.90)</a>
-        <a class="btn btn-secondary" href="https://xiaostarfire.com/creators/novadev-studio/" target="_blank">小星火官方店</a>
-        <a class="btn btn-secondary" href="https://github.com/Dreamt-Deer-Waking-Fish/harbor-task-kit" target="_blank">开源 CLI：harbor-task-kit</a>
+        <a class="btn btn-primary" href="#express-menu" data-zh>⚡ 查看 24h 一口价微定制菜单 (¥99–¥299)</a>
+        <a class="btn btn-primary" href="#express-menu" data-en>⚡ 24h Fixed-Price Express Menu (¥99–¥299)</a>
+        <a class="btn btn-secondary" href="#free-suite" data-zh>🧰 免费使用 6 大在线/本地工具</a>
+        <a class="btn btn-secondary" href="#free-suite" data-en>🧰 Explore 6 Free Live Tools</a>
+        <a class="btn btn-secondary" href="https://xiaostarfire.com/creators/novadev-studio/" target="_blank" rel="noopener" data-zh>🛒 小星火官方旗舰店</a>
+        <a class="btn btn-secondary" href="https://xiaostarfire.com/creators/novadev-studio/" target="_blank" rel="noopener" data-en>🛒 Official Xiaostarfire Store</a>
+      </div>
+      <div class="pay-strip">
+        <span data-zh><strong>支付说明：</strong>中国区直接微信 / 支付宝即买即下。<strong>International buyers:</strong> click <code>EN</code> (top-right) on any Xiaostarfire product page to pay via <strong>Stripe Credit/Debit Card</strong> (guest checkout, no account required).</span>
+        <span data-en><strong>Checkout Helper:</strong> CN buyers pay directly via WeChat Pay / Alipay. <strong>International buyers:</strong> click <code>EN</code> (top-right) on any Xiaostarfire checkout page to pay via <strong>Stripe Credit/Debit Card</strong> (guest checkout, no account required).</span>
       </div>
     </section>
 
-    <h2>核心承接服务与透明报价</h2>
-    <div class="grid">
+    <!-- SECTION 1: 24H EXPRESS FIXED-PRICE MICRO-SERVICE MENU -->
+    <div class="sec-hd" id="express-menu">
+      <h2 data-zh>⚡ 24 小时一口价极速微定制菜单</h2>
+      <h2 data-en>⚡ 24h Express Fixed-Price Micro-Service Menu</h2>
+      <span class="sub-k" data-zh>下单即获现成源码模板，发需求邮件至 novadev.works@tutamail.com，24h 内交付定制成品</span>
+      <span class="sub-k" data-en>Instant starter kit download + email URL/brief to novadev.works@tutamail.com for 24h bespoke delivery</span>
+    </div>
+
+    <div class="grid-3">
       <div class="card">
-        <h3>Agent RL 环境构建 (Harbor / Terminal-Bench)</h3>
-        <p>原创 Docker 沙箱环境、instruction.md、Oracle 解法与细粒度部分分（Partial Credit）自动判分器，支持终端、数据库与 Three.js 3D 交互任务。</p>
-        <div class="price">¥350 – ¥900 / 任务</div>
+        <div>
+          <span class="pill-sm pill-grn">ACADEMIC · 24H EXPRESS</span>
+          <h3 data-zh>科研顶刊配图精修与脚本重绘</h3>
+          <h3 data-en>Scientific Figure Redraw (Nature / IEEE / NeurIPS)</h3>
+          <div class="price-row"><span class="price-big">¥99</span><span class="price-sub">≈ $14 USD · 24h</span></div>
+          <p data-zh>拒绝默认丑陋 Matplotlib 审稿退修！按 Nature / Science / Cell / IEEE 期刊标准重绘你的论文数据图。</p>
+          <p data-en>Upgrade default Matplotlib/Excel plots to Nature, Science, Cell, IEEE, or NeurIPS camera-ready vector quality.</p>
+          <ul class="feat-ul">
+            <li data-zh>600 DPI 矢量 PDF / SVG / PNG 出版级交付</li><li data-en>600 DPI vector PDF / SVG / PNG ready for submission</li>
+            <li data-zh>中英混排（宋体 + Times New Roman）与色盲友好配色</li><li data-en>Journal-exact typography &amp; colorblind-safe palettes</li>
+            <li data-zh>附带可复现 Python 源码 + 1 次免费微调</li><li data-en>Reproducible Python script + 1 free revision round</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary btn-sm" href="https://xiaostarfire.com/creators/novadev-studio/products/sciplot-redraw-service-v1/" target="_blank" rel="noopener" data-zh>立即下单 (¥99) →</a>
+          <a class="btn btn-primary btn-sm" href="https://xiaostarfire.com/creators/novadev-studio/products/sciplot-redraw-service-v1/" target="_blank" rel="noopener" data-en>Order Now (¥99 / ~$14) →</a>
+        </div>
       </div>
-      <div class="card">
-        <h3>Python 数据清洗 / 批量文档 / 自动化脚本</h3>
-        <p>Excel / CSV / PDF / JSONL 批量处理、日志分析、正则提取、本地 CLI 工具与 API 自动化流水线，交付即用源码与使用文档。</p>
-        <div class="price">¥100 – ¥400 / 项</div>
+
+      <div class="card hl">
+        <div>
+          <span class="pill-sm">MOST POPULAR · 24H EXPRESS</span>
+          <h3 data-zh>独立 SaaS 官网转化与 OG 精修包</h3>
+          <h3 data-en>Indie SaaS Conversion &amp; OG Rescue Pack</h3>
+          <div class="price-row"><span class="price-big" style="color:var(--accent);">¥199</span><span class="price-sub">≈ $28 USD · 24h</span></div>
+          <p data-zh>专治产品发布到 V2EX / X / 微信 / 周刊时分享卡片空白、缺少双语转化首屏与 AI 搜索引用的问题。</p>
+          <p data-en>Fix broken social share cards, add a localized /zh/ or /en/ conversion hero, and make your SaaS discoverable to AI search.</p>
+          <ul class="feat-ul">
+            <li data-zh>定制 1200×630 高清 PNG OG 图 + 一键粘贴 &lt;head&gt; 补丁</li><li data-en>Bespoke 1200×630 PNG OG + Twitter Card &lt;head&gt; patch</li>
+            <li data-zh>零依赖响应式 /zh/ 或 /en/ 首屏源码（零外部 CDN）</li><li data-en>Zero-CDN responsive /zh/ or /en/ landing page HTML</li>
+            <li data-zh>配套 JSON-LD 结构化数据 + llms.txt + 1 次微调</li><li data-en>SoftwareApplication JSON-LD + llms.txt + 1 free revision</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary btn-sm" href="https://xiaostarfire.com/creators/novadev-studio/products/express-saas-conversion-pack-v1/" target="_blank" rel="noopener" data-zh>立即下单 (¥199) →</a>
+          <a class="btn btn-primary btn-sm" href="https://xiaostarfire.com/creators/novadev-studio/products/express-saas-conversion-pack-v1/" target="_blank" rel="noopener" data-en>Order Now (¥199 / ~$28) →</a>
+        </div>
       </div>
+
       <div class="card">
-        <h3>轻量 Web 工具 / Three.js 3D 可视化 / 落地页</h3>
-        <p>单页交互应用、空间编辑器、数据大屏、学术/产品展示页与 Chrome 扩展插件开发，纯静态零运维成本部署。</p>
-        <div class="price">¥200 – ¥800 / 项</div>
+        <div>
+          <span class="pill-sm pill-amb">HIGH ROI · 24H EXPRESS</span>
+          <h3 data-zh>可嵌入官网的互动定价 / ROI 计算器</h3>
+          <h3 data-en>Interactive Pricing / ROI Calculator Drop-In</h3>
+          <div class="price-row"><span class="price-big" style="color:var(--amber);">¥299</span><span class="price-sub">≈ $42 USD · 24h</span></div>
+          <p data-zh>让犹豫付款的访客 5 秒拖动滑块算清「用你们比竞品省多少钱」，直接嵌入 React/Vue/Next.js/静态页。</p>
+          <p data-en>Turn pricing-page visitors into buyers with a bespoke &lt;4 KB zero-dependency calculator comparing your tiers against competitors.</p>
+          <ul class="feat-ul">
+            <li data-zh>&lt;4 KB 纯原生 JS 组件，零依赖无样式冲突</li><li data-en>&lt;4 KB vanilla JS widget — drop into React/Next/HTML</li>
+            <li data-zh>支持中英双语切换、实时柱状图对比与智能套餐推荐</li><li data-en>EN/ZH toggle, live comparison bars &amp; smart plan picker</li>
+            <li data-zh>附赠 1200×630 传播对比图 + 1 次按最新定价微调</li><li data-en>Includes 1200×630 share chart + 1 free pricing revision</li>
+          </ul>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-amber btn-sm" href="https://xiaostarfire.com/creators/novadev-studio/products/express-roi-calculator-v1/" target="_blank" rel="noopener" data-zh>立即下单 (¥299) →</a>
+          <a class="btn btn-amber btn-sm" href="https://xiaostarfire.com/creators/novadev-studio/products/express-roi-calculator-v1/" target="_blank" rel="noopener" data-en>Order Now (¥299 / ~$42) →</a>
+        </div>
       </div>
     </div>
 
-    <h2 id="free-tool">免费在线工具：本地 CSV / JSON 隐私脱敏与去重清洗器</h2>
-    <div class="tool-box">
-      <p style="font-size:13px;color:var(--muted);">100% 浏览器本地运行，数据绝不上传服务器。支持一键去重、邮箱/IP/手机号自动脱敏。</p>
-      <textarea id="input-text" placeholder="粘贴 CSV、日志或 JSONL 文本，例如：
-alice@corp.io, 198.51.100.14, 13800138000
-alice@corp.io, 198.51.100.14, 13800138000
-bob@example.com, 203.0.113.42, 13912345678"></textarea>
-      <div class="tool-actions">
-        <label class="chk"><input type="checkbox" id="opt-dedup" checked /> 按行去重</label>
-        <label class="chk"><input type="checkbox" id="opt-email" checked /> 脱敏邮箱</label>
-        <label class="chk"><input type="checkbox" id="opt-ip" checked /> 脱敏 IPv4</label>
-        <label class="chk"><input type="checkbox" id="opt-phone" checked /> 脱敏中国手机号</label>
-        <button class="btn btn-primary" onclick="processText()">一键清洗</button>
-        <button class="btn btn-secondary" onclick="copyOut()">复制结果</button>
+    <div class="b2b-banner">
+      <div style="max-width:720px;">
+        <div style="font-size:12px;font-weight:800;color:#c4b5fd;margin-bottom:4px;">B2B AI LABS &amp; AGENT EVAL TEAMS</div>
+        <h3 style="font-size:18px;font-weight:900;margin-bottom:6px;" data-zh>标准 Harbor 格式 Agent RL 环境与 Three.js 3D 交互评测任务定制（$200–$300 / ¥500–¥1,500 试单）</h3>
+        <h3 style="font-size:18px;font-weight:900;margin-bottom:6px;" data-en>Custom Harbor-Format Agent RL Environments &amp; Three.js 3D Playwright Benchmarks ($200–$300 Pay-On-Pass Pilot)</h3>
+        <p style="font-size:13.5px;color:var(--muted);" data-zh>提供带无头 Chrome Playwright <code>reward=1.0</code> 实测回执、部分分判分器与 3D 渲染证明的现货样例包（支持 Wise/Remitly/Deel 或人民币对公/直结）。</p>
+        <p style="font-size:13.5px;color:var(--muted);" data-en>Inspect our public QA-verified proof bundle with headless Chrome Playwright <code>reward=1.0</code> receipts and 3D renders. Pay only after your harness verifies pass.</p>
       </div>
-      <textarea id="output-text" readonly placeholder="清洗后的结果将显示在此处..."></textarea>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn btn-secondary btn-sm" href="https://github.com/Dreamt-Deer-Waking-Fish/harbor-task-kit/releases/tag/v1.1.0-samples" target="_blank" rel="noopener">Inspect v1.1.0-samples Proof →</a>
+        <a class="btn btn-primary btn-sm" href="mailto:novadev.works@tutamail.com?subject=Harbor%20RL%20Environment%20Pilot">Email novadev.works@tutamail.com</a>
+      </div>
+    </div>
+
+    <!-- SECTION 2: ALL 6 LIVE FREE TOOLS -->
+    <div class="sec-hd" id="free-suite">
+      <h2 data-zh>🧰 全部 6 款开源免费隐私工具（100% 本地运行）</h2>
+      <h2 data-en>🧰 All 6 Live Free Privacy-First Tools (100% Local-First)</h2>
+      <span class="sub-k" data-zh>零上传服务器 · 免费核心版开箱即用 · 按需选购 Pro 离线套件</span>
+      <span class="sub-k" data-en>Zero cloud uploads · MIT open-source core · Optional offline Pro packs</span>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div>
+          <span class="pill-sm pill-grn">FINANCE · WEB APP</span>
+          <h3>BillWrapped 2026 · 账单体检官</h3>
+          <p data-zh>纯浏览器本地合并微信 (UTF-8) + 支付宝 (GBK) 年度账单，自动去重、发现隐形扣费并 3 秒生成 9:16 朋友圈/小红书消费人格长图。</p>
+          <p data-en>100% local-first WeChat Pay &amp; Alipay annual CSV bill merger with deduplication, subscription leak radar, and 9:16 shareable persona poster studio.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary btn-sm" href="https://dreamt-deer-waking-fish.github.io/billwrapped-2026/" target="_blank" rel="noopener">Open Free App</a>
+          <a class="btn btn-secondary btn-sm" href="https://xiaostarfire.com/creators/novadev-studio/products/billwrapped-pro-v1/" target="_blank" rel="noopener">Pro ¥14.9</a>
+          <a class="btn btn-secondary btn-sm" href="https://xiaostarfire.com/creators/novadev-studio/products/billwrapped-flagship-v1/" target="_blank" rel="noopener">Flagship ¥29.9</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="pill-sm pill-grn">FINANCE · WEB APP</span>
+          <h3>InvoiceMerge v2 · 发票合合</h3>
+          <p data-zh>年底报销刚需神器：浏览器本地将多张电子发票 PDF 拼版至 A4 二合一/四合一（带裁剪虚线），自动提取 20 位发票号、查重并导出报销台账。</p>
+          <p data-en>Offline-first PDF e-invoice A4 2-up/4-up layout merger with cut lines, duplicate invoice alert, RMB uppercase conversion, and Excel ledger export.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary btn-sm" href="https://dreamt-deer-waking-fish.github.io/invoice-merge/" target="_blank" rel="noopener">Open Free App</a>
+          <a class="btn btn-secondary btn-sm" href="https://xiaostarfire.com/creators/novadev-studio/products/invoice-merge-pro-v1/" target="_blank" rel="noopener">Pro v2 ¥9.9</a>
+          <a class="btn btn-secondary btn-sm" href="https://github.com/Dreamt-Deer-Waking-Fish/invoice-merge" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="pill-sm">SCIENCE · PYTHON VIZ</span>
+          <h3>SciPlot Studio · 科研绘图引擎</h3>
+          <p data-zh>免费在线生成 Nature / Science / Cell / IEEE / NeurIPS 规范配色、中英宋体+Times 混排与 600 DPI 矢量 Matplotlib/Seaborn 代码。</p>
+          <p data-en>Interactive Nature, Science, Cell, IEEE &amp; NeurIPS Matplotlib/Seaborn palette, mixed CJK+Times font, and 600 DPI vector Python code generator.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary btn-sm" href="https://dreamt-deer-waking-fish.github.io/sciplot-studio/" target="_blank" rel="noopener">Open Free App</a>
+          <a class="btn btn-secondary btn-sm" href="https://xiaostarfire.com/creators/novadev-studio/products/sciplot-studio-pro-v1/" target="_blank" rel="noopener">45-Script Pro ¥29.9</a>
+          <a class="btn btn-secondary btn-sm" href="https://github.com/Dreamt-Deer-Waking-Fish/sciplot-studio" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="pill-sm" style="background:rgba(167,139,250,0.18);color:#ddd6fe;">OBSIDIAN PLUGIN</span>
+          <h3>Vault Wrapped 2026</h3>
+          <p data-zh>纯本地零网络请求的 Obsidian 2026 年度知识库复盘插件：年度写作热力图、标签分布、最长连更记录与一键 PNG 分享卡。</p>
+          <p data-en>Private zero-network 2026 year-in-review dashboard, writing heatmap, tag breakdown, streak tracker, and shareable PNG summary card for Obsidian.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary btn-sm" href="https://github.com/Dreamt-Deer-Waking-Fish/vault-wrapped-2026/releases/tag/1.0.0" target="_blank" rel="noopener">GitHub v1.0.0</a>
+          <a class="btn btn-secondary btn-sm" href="https://xiaostarfire.com/creators/novadev-studio/products/vault-wrapped-pro-v1/" target="_blank" rel="noopener">Pro Themes ¥19.9</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="pill-sm">VS CODE / CURSOR EXTENSION</span>
+          <h3>Dev Wrapped 2026</h3>
+          <p data-zh>适配 Cursor / Windsurf / Trae / Antigravity / VS Code 的本地 Git 年度提交复盘扩展：52 周热力图、语言构成与 SVG/PNG 程序员年度名片。</p>
+          <p data-en>Local 2026 Git commit analytics, 52-week heatmap, and shareable developer card (.vsix) for Cursor, Windsurf, Trae, Antigravity &amp; VS Code.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary btn-sm" href="https://github.com/Dreamt-Deer-Waking-Fish/dev-wrapped-2026/releases/tag/v1.0.0" target="_blank" rel="noopener">Download .vsix</a>
+          <a class="btn btn-secondary btn-sm" href="https://xiaostarfire.com/creators/novadev-studio/products/dev-wrapped-pro-v1/" target="_blank" rel="noopener">Pro + PPTX ¥19.9</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <span class="pill-sm pill-amb">MCP SERVER &amp; CLI</span>
+          <h3>RuleForge MCP</h3>
+          <p data-zh>零依赖 MCP Server &amp; CLI：一键体检 <code>.cursor/rules</code>、<code>CLAUDE.md</code>、<code>AGENTS.md</code> 与 <code>mcp.json</code> 中的规则冲突、Token 膨胀与密钥泄露。</p>
+          <p data-en>Zero-dependency MCP server &amp; CLI auditing .cursor/rules, CLAUDE.md, AGENTS.md, and mcp.json for rule conflicts, token bloat, and leaked secrets.</p>
+        </div>
+        <div class="card-actions">
+          <a class="btn btn-primary btn-sm" href="https://github.com/Dreamt-Deer-Waking-Fish/ruleforge-mcp/releases/tag/v1.0.0" target="_blank" rel="noopener">GitHub v1.0.0</a>
+          <a class="btn btn-secondary btn-sm" href="https://xiaostarfire.com/creators/novadev-studio/products/ruleforge-ai-kit-v1/" target="_blank" rel="noopener">Pro Rule Kit ¥29.9</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3: BUILT-IN FREE PRIVACY MINI-TOOL (KEPT FOR #free-tool ANCHOR) -->
+    <div class="sec-hd" id="free-tool">
+      <h2 data-zh>🛡️ 内置免费小工具：本地 CSV / JSON 隐私脱敏与去重清洗器</h2>
+      <h2 data-en>🛡️ Built-In Mini Tool: Browser-Local CSV / JSON PII Masker &amp; Deduplicator</h2>
+      <span class="sub-k" data-zh>100% 浏览器本地运行，零数据上传</span>
+      <span class="sub-k" data-en>100% client-side execution · zero uploads</span>
+    </div>
+    <div class="tool-box">
+      <textarea id="input-text" placeholder="alice@corp.io, 198.51.100.14, 13800138000&#10;alice@corp.io, 198.51.100.14, 13800138000&#10;bob@example.com, 203.0.113.42, 13912345678"></textarea>
+      <div class="tool-actions">
+        <label class="chk"><input type="checkbox" id="opt-dedup" checked /> Deduplicate / 去重</label>
+        <label class="chk"><input type="checkbox" id="opt-email" checked /> Mask Email / 邮箱</label>
+        <label class="chk"><input type="checkbox" id="opt-ip" checked /> Mask IPv4</label>
+        <label class="chk"><input type="checkbox" id="opt-phone" checked /> Mask CN Mobile / 手机</label>
+        <button class="btn btn-primary btn-sm" onclick="processText()">Clean / 一键清洗</button>
+        <button class="btn btn-secondary btn-sm" onclick="copyOut()">Copy / 复制结果</button>
+      </div>
+      <textarea id="output-text" readonly placeholder="Cleaned output appears here..."></textarea>
       <div class="stat" id="stat"></div>
     </div>
 
     <footer>
-      <p>NovaDev Studio · 业务对接邮箱：<a href="mailto:novadev.works@proton.me">novadev.works@proton.me</a></p>
-      <p style="margin-top:6px;">合作流程：发送需求描述 -> 免费评估报价 -> 交付演示/验证结果 -> 确认验收 -> 微信/支付宝结算并交付完整源码</p>
+      <p>NovaDev Studio · Direct Contact: <a href="mailto:novadev.works@tutamail.com">novadev.works@tutamail.com</a> · <a href="https://github.com/Dreamt-Deer-Waking-Fish" target="_blank" rel="noopener">GitHub</a> · <a href="https://xiaostarfire.com/creators/novadev-studio/" target="_blank" rel="noopener">Xiaostarfire Store</a></p>
+      <p style="margin-top:6px;">All tools &amp; deliverables are zero-CDN and privacy-first. International checkout: click <strong>EN</strong> (top-right) on Xiaostarfire to pay via Stripe Card.</p>
     </footer>
   </div>
 
   <script>
+    function setLang(l) {
+      document.body.classList.toggle('en', l === 'en');
+      document.getElementById('btn-zh').classList.toggle('active', l === 'zh');
+      document.getElementById('btn-en').classList.toggle('active', l === 'en');
+    }
     function processText() {
       const raw = document.getElementById('input-text').value;
       const lines = raw.split(/\r?\n/);
       const seen = new Set();
       const out = [];
       let removed = 0;
-
       const dedup = document.getElementById('opt-dedup').checked;
       const maskEmail = document.getElementById('opt-email').checked;
       const maskIp = document.getElementById('opt-ip').checked;
       const maskPhone = document.getElementById('opt-phone').checked;
-
       for (let line of lines) {
         if (dedup) {
           if (seen.has(line)) { removed++; continue; }
@@ -121,16 +348,14 @@ bob@example.com, 203.0.113.42, 13912345678"></textarea>
         if (maskPhone) line = line.replace(/\b(1[3-9]\d)\d{4}(\d{4})\b/g, '$1****$2');
         out.push(line);
       }
-
       document.getElementById('output-text').value = out.join('\n');
-      document.getElementById('stat').textContent = `处理完成：原 ${lines.length} 行 -> 输出 ${out.length} 行（去重 ${removed} 行）`;
+      document.getElementById('stat').textContent = `Done: ${lines.length} -> ${out.length} lines (${removed} duplicates removed)`;
     }
-
     function copyOut() {
       const el = document.getElementById('output-text');
       el.select();
       document.execCommand('copy');
-      document.getElementById('stat').textContent = '已复制到剪贴板！';
+      document.getElementById('stat').textContent = 'Copied to clipboard!';
     }
   </script>
 </body>

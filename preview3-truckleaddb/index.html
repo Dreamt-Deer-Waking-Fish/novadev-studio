@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TruckLeadDB — Commercial Trucking Broker ROI Calculator &amp; Comparison Preview</title>
+  <meta name="description" content="Zero-dependency interactive Broker Commission ROI Calculator and FMCSA competitor comparison table built for truckleaddb.com/pricing." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="TruckLeadDB — 1 Bound Trucking Policy Pays for a Full Year of Verified FMCSA Leads" />
+  <meta property="og:description" content="Interactive Broker Commission ROI calculator ($59/$99/$199 plans) + TruckLeadDB vs Raw FMCSA CSV vs Legacy Lead Brokers comparison." />
+  <meta property="og:image" content="https://dreamt-deer-waking-fish.github.io/novadev-studio/preview3-truckleaddb/assets/truckleaddb-roi-1200x630.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root { --bg:#0a101d; --card:#0f172a; --card2:#1e293b; --border:rgba(245,158,11,0.3); --text:#f8fafc; --muted:#94a3b8; --amber:#f59e0b; --gold:#fbbf24; --grn:#34d399; --sky:#38bdf8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:system-ui,-apple-system,'Segoe UI',sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    a { color:inherit; text-decoration:none; }
+    .preview-bar { position:sticky; top:0; z-index:50; background:#251806; border-bottom:1px solid rgba(251,191,36,0.45); padding:10px 20px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; font-size:13px; }
+    .preview-bar .tag { background:rgba(245,158,11,0.25); color:#fde68a; padding:3px 10px; border-radius:999px; font-weight:800; margin-right:8px; }
+    .cta-btn { background:var(--amber); color:#111827; font-weight:900; padding:9px 18px; border-radius:8px; display:inline-block; }
+    .container { max-width:1040px; margin:0 auto; padding:0 20px; }
+    .hero { text-align:center; padding:42px 0 24px; }
+    h1 { font-size:clamp(28px,4.5vw,44px); font-weight:900; line-height:1.16; margin-bottom:12px; }
+    h1 span { color:var(--gold); }
+    .sub { color:var(--muted); max-width:740px; margin:0 auto; font-size:15.5px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:26px; margin-bottom:24px; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:18px; margin-bottom:20px; }
+    label { display:block; font-size:13.5px; font-weight:700; color:#e2e8f0; margin-bottom:8px; }
+    select { width:100%; background:#0a101d; color:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-size:14px; }
+    input[type="range"] { width:100%; accent-color:#f59e0b; }
+    .bar-row { margin-bottom:14px; }
+    .bar-top { display:flex; justify-content:space-between; font-size:14.5px; font-weight:700; margin-bottom:6px; }
+    .track { height:22px; background:var(--card2); border-radius:8px; overflow:hidden; }
+    .fill { height:100%; border-radius:8px; transition:width .2s; }
+    .summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin-top:20px; padding-top:18px; border-top:1px solid rgba(148,163,184,0.16); }
+    .s-box { background:var(--card2); border-radius:14px; padding:16px; }
+    .s-l { font-size:12px; color:var(--muted); text-transform:uppercase; }
+    .s-v { font-size:24px; font-weight:900; color:var(--grn); margin-top:4px; font-family:Consolas,monospace; }
+    table { width:100%; border-collapse:collapse; margin-top:14px; font-size:14px; }
+    th, td { padding:12px 14px; border-bottom:1px solid rgba(148,163,184,0.18); text-align:left; }
+    th { color:#fde68a; background:rgba(30,41,59,0.7); }
+    .img-full { width:100%; border-radius:14px; border:1px solid var(--border); display:block; margin-top:14px; }
+    pre { background:#050811; border:1px solid var(--border); border-radius:12px; padding:14px; overflow-x:auto; font-size:12.5px; color:#fde68a; font-family:Consolas,monospace; margin-top:12px; }
+    footer { padding:32px 0 46px; text-align:center; color:#64748b; font-size:13px; }
+  </style>
+</head>
+<body>
+  <div class="preview-bar">
+    <div><span class="tag">B2B PRICING CONVERSION PREVIEW</span> Built for <strong>TruckLeadDB (truckleaddb.com/pricing)</strong> — Interactive Broker Commission ROI Calculator + Competitor Matrix</div>
+    <a class="cta-btn" href="https://xiaostarfire.com/creators/novadev-studio/products/custom3-truckleaddb-kit/" target="_blank" rel="noopener">Get Drop-In Widget + Infographic (¥349 / ~$49 · EN Stripe OK) →</a>
+  </div>
+
+  <div class="container">
+    <section class="hero">
+      <h1>See How <span>1 Bound Trucking Policy</span> Pays for Your Entire Year of Leads</h1>
+      <p class="sub">Built directly on <code>truckleaddb.com/pricing</code> live territory tiers ($59 / $99 / $199 monthly; $472 / $693 / $1,194 yearly) and verified 44.8% non-freight noise filtering — turns cautious insurance producers into annual territory buyers.</p>
+    </section>
+
+    <section class="card">
+      <div class="grid-2">
+        <div>
+          <label for="tl-plan">TruckLeadDB Territory Plan:</label>
+          <select id="tl-plan" onchange="TruckLeadROI.plan=this.value;">
+            <option value="state1">1 State — $59/mo or $472/yr</option>
+            <option value="state6" selected>6 States — $99/mo or $693/yr (Popular)</option>
+            <option value="nationwide">Nationwide — $199/mo or $1,194/yr</option>
+          </select>
+        </div>
+        <div>
+          <label>New Bound Policies / Year: <strong id="tl-pol-val" style="color:var(--gold);">6 bound policies / yr</strong></label>
+          <input type="range" min="1" max="36" step="1" value="6" oninput="TruckLeadROI.policiesYr=+this.value;" />
+        </div>
+        <div>
+          <label>Avg Annual Fleet Premium: <strong id="tl-prem-val" style="color:var(--gold);">$24,000</strong></label>
+          <input type="range" min="8000" max="80000" step="2000" value="24000" oninput="TruckLeadROI.avgPremium=+this.value;" />
+        </div>
+        <div>
+          <label>Producer Commission Rate: <strong id="tl-comm-val" style="color:var(--gold);">12%</strong></label>
+          <input type="range" min="8" max="18" step="1" value="12" oninput="TruckLeadROI.commPct=+this.value;" />
+        </div>
+      </div>
+
+      <div class="bar-row">
+        <div class="bar-top" style="color:var(--grn);"><span>Estimated First-Year Broker Commission Revenue</span><span id="tl-yr-comm"></span></div>
+        <div class="track"><div id="tl-rev-bar" class="fill" style="background:linear-gradient(90deg,#10b981,#34d399);"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-top"><span>TruckLeadDB Annual Subscription Cost</span><span id="tl-plan-cost" style="color:var(--gold);"></span></div>
+        <div class="track"><div id="tl-cost-bar" class="fill" style="background:var(--amber);"></div></div>
+      </div>
+
+      <div class="summary">
+        <div class="s-box"><div class="s-l">Commission per Bound Policy</div><div class="s-v" style="color:var(--sky);" id="tl-one-comm"></div></div>
+        <div class="s-box"><div class="s-l">Estimated Annual ROI</div><div class="s-v" style="color:var(--gold);" id="tl-roi-x"></div></div>
+        <div class="s-box"><div class="s-l">Break-Even Threshold</div><div class="s-v" style="font-size:18px;" id="tl-be"></div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="font-size:20px;font-weight:900;">SEO/GEO Competitor Matrix + 1200×630 Broker Infographic</h2>
+      <table>
+        <thead><tr><th>Capability</th><th>TruckLeadDB ($59–$199/mo)</th><th>Raw FMCSA Census Dump</th><th>Legacy Shared Lead Brokers</th></tr></thead>
+        <tbody>
+          <tr><td>Non-Freight Filtering</td><td style="color:#34d399;font-weight:800;">44.8% noise stripped automatically</td><td>0% (landscapers, farm, municipal mixed)</td><td>Inconsistent / resold aged lists</td></tr>
+          <tr><td>Filing Trigger Signals</td><td style="color:#34d399;font-weight:800;">Daily Est. Renewals, Suspensions, New Authority</td><td>Manual SQL / Python ETL required</td><td>Slow weekly batches</td></tr>
+          <tr><td>Compliance &amp; Data Provenance</td><td style="color:#34d399;font-weight:800;">100% public US DOT / FMCSA filings</td><td>Public federal filings</td><td>Often scraped personal emails</td></tr>
+          <tr><td>Pricing &amp; Risk Reversal</td><td style="color:#fde68a;font-weight:800;">Cancel anytime · 7-day refund policy</td><td>High internal engineering hours</td><td>$300–$1,200/mo lock-in contracts</td></tr>
+        </tbody>
+      </table>
+      <img class="img-full" src="assets/truckleaddb-roi-1200x630.png" alt="TruckLeadDB Commercial Auto Broker ROI Infographic" />
+      <pre>&lt;!-- Zero external dependencies (&lt; 4 KB), drop directly into truckleaddb.com/pricing --&gt;
+&lt;div id="truckleaddb-roi-calc"&gt;&lt;/div&gt;
+&lt;script src="/js/truckleaddb-roi.js" defer&gt;&lt;/script&gt;</pre>
+    </section>
+  </div>
+
+  <footer>Demo-First Pricing ROI Upgrade for TruckLeadDB · NovaDev Studio · novadev.works@tutamail.com · International buyers: click EN (top-right) on checkout for Stripe Credit/Debit Card</footer>
+  <script src="truckleaddb-roi.js"></script>
+</body>
+</html>

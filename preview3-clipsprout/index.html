@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClipSprout 中文 /zh/ 落地页 + 交互键盘演示 + 竞品对比与小红书海报预览</title>
+  <meta name="description" content="为原生 macOS 跟随光标剪贴板工具 ClipSprout (guokai.dev/clipboard/) 定制的中文转化落地页、快捷键交互演示、Paste/CleanClip/Raycast 对比表与 1200×630 / 3:4 推广双图。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ClipSprout — 跟随输入光标的原生 macOS 剪贴板神器（单键直粘、不抢焦点）" />
+  <meta property="og:description" content="光标在哪就在哪弹出，按 1~9 秒粘、←/→ 切换原格式与纯文本、空格键直接预览、顺序连粘队列，100% 本地存储。" />
+  <meta property="og:image" content="https://dreamt-deer-waking-fish.github.io/novadev-studio/preview3-clipsprout/assets/og-clipsprout-zh-1200x630.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root { --bg:#0c1017; --card:#141c2b; --card2:#1e293b; --border:rgba(74,222,128,0.28); --text:#f8fafc; --muted:#94a3b8; --grn:#4ade80; --grn2:#22c55e; --sky:#38bdf8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'PingFang SC','Microsoft YaHei',system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    a { color:inherit; text-decoration:none; }
+    .preview-bar { position:sticky; top:0; z-index:50; background:#092214; border-bottom:1px solid rgba(74,222,128,0.45); padding:10px 20px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; font-size:13px; }
+    .preview-bar .tag { background:rgba(34,197,94,0.22); color:#86efac; padding:3px 10px; border-radius:999px; font-weight:800; margin-right:8px; }
+    .cta-btn { background:var(--grn2); color:#052010; font-weight:900; padding:9px 18px; border-radius:8px; display:inline-block; }
+    .container { max-width:1040px; margin:0 auto; padding:0 20px; }
+    .hero { text-align:center; padding:42px 0 24px; }
+    h1 { font-size:clamp(28px,4.5vw,46px); font-weight:900; line-height:1.18; margin-bottom:12px; }
+    h1 span { color:var(--grn); }
+    .sub { color:var(--muted); max-width:740px; margin:0 auto 20px; font-size:16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:26px; margin-bottom:24px; }
+    .demo-grid { display:grid; grid-template-columns:1.1fr 0.9fr; gap:20px; align-items:start; }
+    @media (max-width:780px){ .demo-grid{ grid-template-columns:1fr; } }
+    .clip-item { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 14px; border-radius:12px; background:rgba(15,23,42,0.75); border:1px solid rgba(148,163,184,0.18); margin-bottom:10px; cursor:pointer; transition:all .15s; }
+    .clip-item.sel { background:rgba(34,197,94,0.15); border-color:var(--grn); }
+    .kbd { font-family:Consolas,monospace; font-size:12px; font-weight:800; padding:3px 8px; border-radius:6px; background:#0f172a; border:1px solid #475569; color:#e2e8f0; }
+    .mode-pill { font-size:12px; padding:3px 9px; border-radius:6px; background:rgba(74,222,128,0.18); color:#86efac; font-weight:800; }
+    .preview-pane { background:#090d14; border:1px solid rgba(148,163,184,0.22); border-radius:14px; padding:18px; min-height:220px; }
+    .ctrl-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    .btn-sm { border:1px solid var(--border); background:var(--card2); color:#e2e8f0; padding:7px 12px; border-radius:8px; font-size:13px; font-weight:700; cursor:pointer; }
+    .btn-sm.on { background:var(--grn2); color:#052010; border-color:var(--grn); }
+    table { width:100%; border-collapse:collapse; margin-top:14px; font-size:14px; }
+    th, td { padding:12px 14px; border-bottom:1px solid rgba(148,163,184,0.16); text-align:left; }
+    th { color:#86efac; background:rgba(30,41,59,0.65); }
+    .vis-grid { display:grid; grid-template-columns:1.3fr 0.7fr; gap:18px; margin-top:14px; align-items:start; }
+    @media (max-width:780px){ .vis-grid{ grid-template-columns:1fr; } }
+    .img-full { width:100%; border-radius:14px; border:1px solid var(--border); display:block; }
+    footer { padding:32px 0 46px; text-align:center; color:#64748b; font-size:13px; }
+  </style>
+</head>
+<body>
+  <div class="preview-bar">
+    <div><span class="tag">/ZH/ 中文首屏 + 竞品对比 + 小红书海报预览</span> 为 <strong>ClipSprout (guokai.dev/clipboard/)</strong> 首发定制</div>
+    <a class="cta-btn" href="https://xiaostarfire.com/creators/novadev-studio/products/custom3-clipsprout-kit/" target="_blank" rel="noopener">获取完整 /zh/ 源码 + llms.txt + 推广双图 (¥249) →</a>
+  </div>
+
+  <div class="container">
+    <section class="hero">
+      <h1>光标在哪，就在哪弹出。<br/><span>单键直粘，不抢输入焦点。</span></h1>
+      <p class="sub">专为 Apple Silicon / macOS 15+ 打造的原生极简剪贴板 <strong>ClipSprout</strong>：原生仅数 MB、100% 本地存储、按 <code>1~9</code> 直接上屏、<code>←/→</code> 切换原格式/纯文本、空格键即刻预览。</p>
+      <a class="cta-btn" href="https://github.com/hanguokai/ClipSprout/releases/latest" target="_blank" rel="noopener">前往 GitHub 下载最新版 ClipSprout →</a>
+    </section>
+
+    <section class="card">
+      <h2 style="font-size:20px;font-weight:900;margin-bottom:14px;">在线互动体验：为什么「不抢焦点 + 格式直选」这么顺手？</h2>
+      <div class="demo-grid">
+        <div id="clip-list">
+          <div class="clip-item sel" onclick="pick(0)"><div><span class="kbd">1</span> &nbsp;<strong>季度汇报重点</strong>（含加粗与超链接）</div><span class="mode-pill" id="m0">原格式 | 纯文本</span></div>
+          <div class="clip-item" onclick="pick(1)"><div><span class="kbd">2</span> &nbsp;~/Desktop/Q4_Invoice_2026.pdf</div><span class="mode-pill" id="m1">复制 | 移动</span></div>
+          <div class="clip-item" onclick="pick(2)"><div><span class="kbd">3</span> &nbsp;#4ADE80 · 品牌强调绿</div><span class="mode-pill" id="m2">颜色色值</span></div>
+          <div class="clip-item" onclick="pick(3)"><div><span class="kbd">4</span> &nbsp;Paste Stack 顺序连粘队列（3 条）</div><span class="mode-pill" id="m3">顺序连粘</span></div>
+        </div>
+        <div class="preview-pane">
+          <div style="font-size:12px;color:#86efac;font-weight:800;margin-bottom:8px;">SPACE 实时预览窗 &amp; 粘贴输出模拟</div>
+          <div id="pv-body" style="font-size:14.5px;color:#e2e8f0;min-height:92px;"></div>
+          <div class="ctrl-row">
+            <button class="btn-sm on" id="btn-alt0" onclick="toggleOpt(0)">← 原格式 / 复制</button>
+            <button class="btn-sm" id="btn-alt1" onclick="toggleOpt(1)">→ 纯文本 / 移动</button>
+            <button class="btn-sm" onclick="doPaste()">↵ 模拟单键直粘</button>
+          </div>
+          <div id="pv-out" style="margin-top:12px;font-size:12.5px;color:#4ade80;font-family:Consolas,monospace;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 style="font-size:20px;font-weight:900;">macOS 热门剪贴板横向对比（SEO / AI 搜索高意图矩阵）</h2>
+      <table>
+        <thead><tr><th>核心体验维度</th><th>ClipSprout</th><th>Paste ($29.99/年)</th><th>Raycast Clipboard</th><th>Maccy</th></tr></thead>
+        <tbody>
+          <tr><td>弹出位置</td><td style="color:#4ade80;font-weight:800;">紧贴输入光标正下方</td><td>固定屏幕底部大横条</td><td>屏幕正中弹窗</td><td>菜单栏/鼠标处</td></tr>
+          <tr><td>单键 1~9 直粘（不抢搜索焦点）</td><td style="color:#4ade80;font-weight:800;">原生支持，按完即走</td><td>需方向键选中再回车</td><td>默认焦点在搜索框</td><td>需 ⌘+数字组合键</td></tr>
+          <tr><td>原格式 / 纯文本 &amp; Finder 复制/移动直选</td><td style="color:#4ade80;font-weight:800;">行内 ←/→ 明明白白切换</td><td>需额外快捷键/菜单</td><td>子菜单二次操作</td><td>仅全局纯文本开关</td></tr>
+          <tr><td>体积与隐私</td><td style="color:#4ade80;font-weight:800;">原生 Swift 数 MB · 100% 本地</td><td>订阅制 + 云同步</td><td>重型启动器套装</td><td>轻量本地开源</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2 style="font-size:20px;font-weight:900;">配套中文推广双图（1200×630 OG 分享卡 + 1080×1440 小红书/V2EX 竖版海报）</h2>
+      <div class="vis-grid">
+        <img class="img-full" src="assets/og-clipsprout-zh-1200x630.png" alt="ClipSprout 中文 1200x630 OG 分享卡" />
+        <img class="img-full" src="assets/poster-clipsprout-zh-3x4.png" alt="ClipSprout 小红书 3:4 竖版海报" />
+      </div>
+    </section>
+  </div>
+
+  <footer>Demo-First /zh/ Localization &amp; Launch Asset Preview for ClipSprout · NovaDev Studio · novadev.works@tutamail.com · 支持微信/支付宝直购，海外卡点右上角 EN 走 Stripe</footer>
+  <script>
+    const ITEMS = [
+      { a: "<strong>季度汇报重点</strong>：本季转化率提升 <u style='color:#38bdf8;'>+34%</u>（保留富文本与链接）", b: "季度汇报重点：本季转化率提升 +34%（已自动剥离所有样式，纯文本直贴）" },
+      { a: "Finder 操作：<strong>复制</strong> Q4_Invoice_2026.pdf 到目标文件夹（保留桌面源文件）", b: "Finder 操作：<strong>直接移动</strong> Q4_Invoice_2026.pdf 到目标文件夹（省去 ⌘⌥V 记忆负担）" },
+      { a: "<span style='display:inline-block;width:14px;height:14px;background:#4ade80;border-radius:3px;vertical-align:middle;margin-right:6px;'></span><strong>#4ADE80</strong> — 行内色块实时预览，设计师复制 HEX 一眼确认", b: "rgb(74, 222, 128) — 纯文本色值直出" },
+      { a: "Paste Stack 队列待粘：[1] 姓名 → [2] 税号 → [3] 银行账号（按顺序逐条吐出，填表效率翻倍）", b: "已弹出第 1 条进入光标，队列自动推进至第 2 条" }
+    ];
+    let idx = 0, opt = 0;
+    function render(){
+      document.querySelectorAll('.clip-item').forEach((n,i)=>n.classList.toggle('sel', i===idx));
+      document.getElementById('pv-body').innerHTML = opt === 0 ? ITEMS[idx].a : ITEMS[idx].b;
+      document.getElementById('btn-alt0').classList.toggle('on', opt===0);
+      document.getElementById('btn-alt1').classList.toggle('on', opt===1);
+    }
+    function pick(i){ idx=i; opt=0; document.getElementById('pv-out').textContent=''; render(); }
+    function toggleOpt(o){ opt=o; render(); }
+    function doPaste(){ document.getElementById('pv-out').textContent = '✓ 已通过单键直粘写入光标位置（模式：' + (opt===0?'原格式/复制':'纯文本/移动') + '）并自动收起面板'; }
+    render();
+  </script>
+</body>
+</html>
