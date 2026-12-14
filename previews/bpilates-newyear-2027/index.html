@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>B Pilates Austin — 2027 New Year Intro Offer &amp; Gift Pass Preview</title>
+<style>
+  :root{--sand:#f9f6f1;--ink:#23201d;--sage:#5a7462;--sage-dark:#3f5546;--accent:#c8956c;--card:#ffffff;--border:#e8e0d6;}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;}
+  body{background:var(--sand);color:var(--ink);line-height:1.55;}
+  .wm{position:fixed;inset:0;pointer-events:none;z-index:99;display:flex;align-items:center;justify-content:center;opacity:.07;font-size:clamp(26px,6vw,60px);font-weight:900;letter-spacing:.16em;color:#3f5546;transform:rotate(-24deg);text-align:center;}
+  .top{background:var(--sage-dark);color:#fff;text-align:center;padding:10px 14px;font-size:13px;font-weight:600;}
+  .wrap{max-width:840px;margin:30px auto;padding:0 18px 60px;}
+  .hero{text-align:center;margin-bottom:28px;}
+  .pill{display:inline-block;background:#e6efe9;color:var(--sage-dark);padding:5px 14px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:10px;}
+  h1{font-size:clamp(28px,4.2vw,40px);font-weight:800;letter-spacing:-.02em;margin-bottom:10px;}
+  .sub{color:#5e564e;max-width:580px;margin:0 auto;font-size:15px;}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:24px;box-shadow:0 10px 28px rgba(35,32,29,.05);margin-bottom:20px;}
+  .goals{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 20px;}
+  @media(max-width:640px){.goals{grid-template-columns:1fr;}}
+  .goal{border:2px solid var(--border);border-radius:14px;padding:14px;cursor:pointer;transition:.15s;background:#fff;}
+  .goal.active{border-color:var(--sage);background:#f3f8f5;}
+  .goal h4{font-size:14px;margin-bottom:4px;}
+  .goal p{font-size:12px;color:#6b625a;}
+  .rec{background:linear-gradient(135deg,#2c3d32,#455f4d);color:#fff;border-radius:16px;padding:22px;display:grid;grid-template-columns:1.3fr .7fr;gap:16px;align-items:center;}
+  @media(max-width:640px){.rec{grid-template-columns:1fr;}}
+  .rec-tag{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#c7e0cf;font-weight:700;}
+  .rec h2{font-size:24px;margin:4px 0 6px;}
+  .rec p{font-size:13px;opacity:.92;}
+  .price-box{text-align:right;background:rgba(255,255,255,.1);padding:14px;border-radius:12px;}
+  .price-box .big{font-size:32px;font-weight:800;}
+  .price-box .save{font-size:12px;color:#d6f5df;margin-top:2px;}
+  .cta{display:inline-block;margin-top:14px;background:var(--accent);color:#fff;padding:11px 22px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;}
+  .og-box{border:1px dashed var(--sage);border-radius:14px;padding:16px;background:#fafdfb;}
+  .og-title{font-size:13px;font-weight:700;color:var(--sage-dark);margin-bottom:6px;}
+  .foot{text-align:center;font-size:12px;color:#7a7067;margin-top:24px;}
+</style>
+</head>
+<body>
+<div class="wm">SAMPLE PREVIEW · NOVADEV STUDIO</div>
+<div class="top">2027 New Year Campaign Preview for B Pilates Austin — Ready to Embed on Wix / Instagram Bio</div>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">Be Present · Be Strong · Be Confident</span>
+    <h1>Start 2027 Strong at B Pilates Austin</h1>
+    <p class="sub">Answer two quick questions to match with the right New Year Intro Offer or Holiday Gift Pass — built for mobile Instagram &amp; Google visitors.</p>
+  </div>
+  <div class="card">
+    <strong style="font-size:14px;">1. What is your primary 2027 goal?</strong>
+    <div class="goals" id="goals">
+      <div class="goal active" data-k="posture"><h4>Posture &amp; Core Reset</h4><p>Desk relief, spine mobility, beginner-friendly guidance.</p></div>
+      <div class="goal" data-k="strength"><h4>Full-Body Strength</h4><p>Consistent 2–3x/week reformer progression &amp; toning.</p></div>
+      <div class="goal" data-k="gift"><h4>Holiday Gift Pass</h4><p>Give a welcoming Austin Pilates intro to someone you love.</p></div>
+    </div>
+    <div style="margin-bottom:18px;">
+      <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:6px;">
+        <span>2. Weekly classes planned in January</span><span id="freqLabel" style="color:var(--sage-dark)">2 classes / week</span>
+      </div>
+      <input id="freq" type="range" min="1" max="4" value="2" style="width:100%;accent-color:var(--sage);">
+    </div>
+    <div class="rec">
+      <div>
+        <div class="rec-tag" id="recTag">Recommended New Year Intro Offer</div>
+        <h2 id="recTitle">3-Class New Client Reformer Intro</h2>
+        <p id="recDesc">Ideal for building form, confidence, and rhythm in your first two weeks at B Pilates Austin. Plugs straight into your live booking link.</p>
+        <a class="cta" href="https://www.bpilatesaustin.com/" target="_blank" rel="noopener">Book Intro Offer (Links to Live Scheduler) →</a>
+      </div>
+      <div class="price-box">
+        <div style="font-size:11px;opacity:.85;">Sample Offer Price</div>
+        <div class="big" id="recPrice">$79</div>
+        <div class="save" id="recSave">Save $41 vs. drop-ins</div>
+      </div>
+    </div>
+  </div>
+  <div class="og-box">
+    <div class="og-title">Bonus Fix Included: Missing Social Share Card (og:image)</div>
+    <p style="font-size:13px;color:#4f4943;">We noticed <code>bpilatesaustin.com</code> currently has no custom Open Graph share image when links are texted or posted in Austin Facebook/Instagram groups. The production bundle includes a crisp 1200×630 share card + copy-paste Wix/SEO metadata.</p>
+  </div>
+  <div class="foot">Watermarked interactive preview by NovaDev Studio (novadev.works@tutamail.com). Customizable to B Pilates' exact pricing &amp; booking URL.</div>
+</div>
+<script>
+let mode = 'posture';
+const DATA = {
+  posture: {tag:'Best for Beginners & Core Reset', title:'3-Class New Client Intro Pack', desc:'Gentle, attentive instruction focused on posture, breath, and alignment before choosing a membership.', price:'$79', save:'Save $41 vs. single classes'},
+  strength: {tag:'Best for January Momentum', title:'5-Class New Year Kickstart Pack', desc:'Lock in 2–3 sessions per week through January for measurable strength, balance, and flexibility.', price:'$129', save:'Save $71 vs. single classes'},
+  gift: {tag:'Instant Digital Gift Card', title:'2027 Holiday Pilates Gift Pass', desc:'Printable & digital Austin gift voucher valid for new or returning clients — delivered immediately by email.', price:'$99', save:'Zero shipping wait before Dec 25'}
+};
+function update(){
+  const f = parseInt(document.getElementById('freq').value, 10);
+  document.getElementById('freqLabel').textContent = `${f} class${f>1?'es':''} / week`;
+  const key = (mode !== 'gift' && f >= 3) ? 'strength' : mode;
+  const d = DATA[key];
+  document.getElementById('recTag').textContent = d.tag;
+  document.getElementById('recTitle').textContent = d.title;
+  document.getElementById('recDesc').textContent = d.desc;
+  document.getElementById('recPrice').textContent = d.price;
+  document.getElementById('recSave').textContent = d.save;
+}
+document.querySelectorAll('.goal').forEach(el => el.onclick = () => {
+  document.querySelectorAll('.goal').forEach(g => g.classList.remove('active'));
+  el.classList.add('active');
+  mode = el.dataset.k;
+  update();
+});
+document.getElementById('freq').oninput = update;
+update();
+</script>
+</body>
+</html>

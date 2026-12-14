@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rejuvenate Austin — Holiday Gift Card &amp; 2027 New Year Glow Builder (Preview)</title>
+<style>
+  :root{--ivory:#faf8f5;--ink:#1b1d20;--champagne:#b8925a;--navy:#1c2a39;--card:#ffffff;--border:#e8e2d8;}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;}
+  body{background:var(--ivory);color:var(--ink);line-height:1.55;}
+  .wm{position:fixed;inset:0;pointer-events:none;z-index:99;display:flex;align-items:center;justify-content:center;opacity:.07;font-size:clamp(26px,6vw,60px);font-weight:900;letter-spacing:.15em;color:#1c2a39;transform:rotate(-24deg);text-align:center;}
+  .top{background:var(--navy);color:#f3e5cf;text-align:center;padding:10px 14px;font-size:13px;font-weight:600;}
+  .wrap{max-width:860px;margin:28px auto;padding:0 18px 60px;}
+  .hero{text-align:center;margin-bottom:26px;}
+  .pill{display:inline-block;background:#f4eadb;color:#8c6833;padding:5px 14px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:10px;}
+  h1{font-size:clamp(26px,4vw,38px);margin-bottom:8px;color:var(--navy);}
+  .sub{color:#5b5f66;font-size:15px;max-width:600px;margin:0 auto;}
+  .grid{display:grid;grid-template-columns:1.2fr .9fr;gap:20px;}
+  @media(max-width:740px){.grid{grid-template-columns:1fr;}}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:0 10px 26px rgba(28,42,57,.05);}
+  .tabs{display:flex;gap:8px;margin-bottom:18px;}
+  .tab{flex:1;padding:10px;border-radius:10px;border:1px solid var(--border);background:#fff;cursor:pointer;font-weight:700;font-size:13px;color:#555;}
+  .tab.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+  .pkg{border:2px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;}
+  .pkg.active{border-color:var(--champagne);background:#fdfaf4;}
+  .pkg h4{font-size:14px;color:var(--navy);}
+  .pkg p{font-size:12px;color:#686c73;}
+  .pkg strong{font-size:16px;color:#8c6833;}
+  .voucher{background:linear-gradient(135deg,#1c2a39,#2f4359);color:#fff;border-radius:16px;padding:22px;border:1px solid #b8925a;}
+  .v-brand{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#e7cfa8;}
+  .v-val{font-size:38px;font-weight:800;margin:10px 0 4px;}
+  .v-bonus{display:inline-block;background:rgba(184,146,90,.24);color:#f9e6c4;padding:4px 10px;border-radius:8px;font-size:12px;font-weight:700;margin-bottom:12px;}
+  .btn{display:block;width:100%;text-align:center;background:var(--champagne);color:#fff;padding:12px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:14px;}
+  .foot{text-align:center;font-size:12px;color:#7a7f87;margin-top:24px;}
+</style>
+</head>
+<body>
+<div class="wm">SAMPLE PREVIEW · NOVADEV STUDIO</div>
+<div class="top">Dec 15–31 Holiday Gift Card &amp; 2027 New Year Glow Preview for Rejuvenate Austin</div>
+<div class="wrap">
+  <div class="hero">
+    <span class="pill">Instant Digital Gift Delivery · Austin Med Spa</span>
+    <h1>Gift Confidence for the Holidays &amp; New Year</h1>
+    <p class="sub">Convert last-minute holiday shoppers and January self-care visitors with a 30-second interactive Gift Card &amp; Glow Bundle selector.</p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="tabs">
+        <button class="tab active" id="tGift">Holiday Gift Cards</button>
+        <button class="tab" id="tGlow">2027 New Year Bundles</button>
+      </div>
+      <div id="list"></div>
+    </div>
+    <div class="card">
+      <div class="voucher">
+        <div class="v-brand">REJUVENATE AUSTIN · DIGITAL VOUCHER</div>
+        <div class="v-val" id="vPrice">$250</div>
+        <div class="v-bonus" id="vBonus">+$25 Complimentary Holiday Bonus Credit</div>
+        <p id="vDesc" style="font-size:13px;opacity:.9;">Redeemable toward Botox, facials, CoolSculpting, or medical-grade skincare. Instant email delivery before Christmas Eve.</p>
+        <a class="btn" href="https://www.rejuvenateaustin.com/" target="_blank" rel="noopener">Proceed to Checkout / Booking →</a>
+      </div>
+      <p style="font-size:11.5px;color:#6c7078;margin-top:12px;">*Sample bonus tiers &amp; copy fully editable to match Rejuvenate Austin's exact holiday promotions and checkout link.</p>
+    </div>
+  </div>
+  <div class="foot">Watermarked interactive preview by NovaDev Studio (novadev.works@tutamail.com). Drops cleanly into WordPress/Elementor.</div>
+</div>
+<script>
+const SETS = {
+  gift: [
+    {name:'The Glow Gift Card', desc:'Perfect for facials, dermaplaning, or skincare', price:'$150', bonus:'Instant Printable & Email Delivery'},
+    {name:'Signature Holiday Gift Card', desc:'Most popular for Botox, fillers, or skin renewal', price:'$250', bonus:'+$25 Sample Holiday Bonus Credit'},
+    {name:'VIP 2027 Transformation Card', desc:'Ideal for CoolSculpting or full-year anti-aging plan', price:'$500', bonus:'+$75 Sample VIP Bonus Credit'}
+  ],
+  glow: [
+    {name:'New Year Refresh Package', desc:'Botox + medical-grade facial prep for Q1', price:'$399', bonus:'Save $60 · Limited Jan Spots'},
+    {name:'Winter Skin Renewal Series', desc:'2-session resurfacing + post-care kit', price:'$649', bonus:'Includes Complimentary Consultation'},
+    {name:'2027 Body Sculpting Kickstart', desc:'Personalized CoolSculpting assessment & plan', price:'Custom', bonus:'Priority January Scheduling'}
+  ]
+};
+let tab = 'gift', idx = 1;
+function draw(){
+  const arr = SETS[tab];
+  if(idx >= arr.length) idx = 0;
+  document.getElementById('list').innerHTML = arr.map((x,i) => `
+    <div class="pkg ${i===idx?'active':''}" onclick="pick(${i})">
+      <div><h4>${x.name}</h4><p>${x.desc}</p></div><strong>${x.price}</strong>
+    </div>`).join('');
+  const cur = arr[idx];
+  document.getElementById('vPrice').textContent = cur.price;
+  document.getElementById('vBonus').textContent = cur.bonus;
+  document.getElementById('vDesc').textContent = cur.desc + ' — connects directly to Rejuvenate Austin checkout or consultation form.';
+}
+window.pick = (i) => { idx = i; draw(); };
+document.getElementById('tGift').onclick = () => { tab='gift'; idx=1; tGift.classList.add('active'); tGlow.classList.remove('active'); draw(); };
+document.getElementById('tGlow').onclick = () => { tab='glow'; idx=0; tGlow.classList.add('active'); tGift.classList.remove('active'); draw(); };
+draw();
+</script>
+</body>
+</html>

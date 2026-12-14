@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sugar Mama's Bakeshop — Holiday & Corporate Catering Estimator (Preview)</title>
+<style>
+  :root{--cream:#fff9f4;--rose:#d84a6b;--rose-dark:#b13352;--cocoa:#3b231e;--gold:#e6a15c;--card:#ffffff;--border:#f1ded6;}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;}
+  body{background:var(--cream);color:var(--cocoa);line-height:1.5;min-height:100vh;position:relative;}
+  .wm{position:fixed;inset:0;pointer-events:none;z-index:99;display:flex;align-items:center;justify-content:center;opacity:.08;font-size:clamp(28px,6vw,64px);font-weight:900;letter-spacing:.15em;color:#b13352;transform:rotate(-24deg);text-align:center;}
+  .banner{background:var(--rose);color:#fff;text-align:center;padding:10px 16px;font-size:13px;font-weight:600;letter-spacing:.02em;}
+  .wrap{max-width:860px;margin:28px auto;padding:0 18px 60px;}
+  .hero{text-align:center;margin-bottom:28px;}
+  .badge{display:inline-block;background:#fde8ee;color:var(--rose-dark);padding:5px 14px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:10px;}
+  h1{font-size:clamp(26px,4vw,38px);margin-bottom:8px;color:var(--cocoa);}
+  .sub{color:#6d4e47;font-size:15px;max-width:600px;margin:0 auto;}
+  .grid{display:grid;grid-template-columns:1.25fr .95fr;gap:22px;align-items:start;}
+  @media(max-width:740px){.grid{grid-template-columns:1fr;}}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:0 8px 24px rgba(59,35,30,.05);}
+  .sec-title{font-size:15px;font-weight:700;margin-bottom:12px;color:var(--cocoa);display:flex;justify-content:space-between;align-items:center;}
+  label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:#5a3c35;}
+  input[type=range]{width:100%;accent-color:var(--rose);}
+  .row{margin-bottom:18px;}
+  .item-list{display:flex;flex-direction:column;gap:10px;}
+  .item{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--border);border-radius:12px;padding:11px 14px;background:#fffdfb;}
+  .item h4{font-size:14px;color:var(--cocoa);}
+  .item p{font-size:12px;color:#7d5e57;}
+  .qty{display:flex;align-items:center;gap:8px;}
+  .qty button{width:28px;height:28px;border-radius:8px;border:1px solid #e4c6bc;background:#fff;cursor:pointer;font-weight:700;color:var(--rose-dark);}
+  .qty span{min-width:22px;text-align:center;font-weight:700;font-size:14px;}
+  .summary{position:sticky;top:20px;background:linear-gradient(180deg,#fff,#fff5f7);}
+  .est-box{background:var(--cocoa);color:#fff;border-radius:14px;padding:18px;margin-bottom:16px;}
+  .est-label{font-size:12px;opacity:.8;text-transform:uppercase;letter-spacing:.08em;}
+  .est-price{font-size:34px;font-weight:800;margin:4px 0;}
+  .est-note{font-size:12px;color:#f7c9d4;}
+  .line{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;border-bottom:1px dashed var(--border);}
+  .btn{display:block;width:100%;padding:13px;border-radius:12px;border:none;background:var(--rose);color:#fff;font-weight:700;font-size:15px;cursor:pointer;margin-top:16px;}
+  .btn:hover{background:var(--rose-dark);}
+  .copy-out{margin-top:12px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px;font-size:12px;white-space:pre-wrap;display:none;color:#4a2f2a;}
+  .foot{text-align:center;margin-top:26px;font-size:12px;color:#8a6b64;}
+</style>
+</head>
+<body>
+<div class="wm">SAMPLE PREVIEW · NOVADEV STUDIO</div>
+<div class="banner">Interactive Demo Preview built for Sugar Mama's Bakeshop (South Austin) — Holiday &amp; Corporate Orders</div>
+<div class="wrap">
+  <div class="hero">
+    <span class="badge">2026 Holiday &amp; Event Instant Estimator</span>
+    <h1>Plan Your Holiday Dessert Spread in 30 Seconds</h1>
+    <p class="sub">Pick your guest count and Sugar Mama's favorites — get an instant box recommendation and ready-to-send order summary with zero back-and-forth.</p>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <div class="row">
+        <div class="sec-title"><span>1. Event Guest Count</span><span id="guestVal" style="color:var(--rose)">35 Guests</span></div>
+        <input id="guests" type="range" min="10" max="150" step="5" value="35">
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:#8a6b64;margin-top:4px;"><span>10 (Team Treat)</span><span>60 (Office Party)</span><span>150 (Corporate Gala)</span></div>
+      </div>
+      <div class="row">
+        <div class="sec-title"><span>2. Select Holiday Treats &amp; Custom Items</span><button type="button" id="autoFill" style="font-size:12px;border:1px solid var(--rose);color:var(--rose);background:#fff;padding:4px 10px;border-radius:8px;cursor:pointer;font-weight:600;">Auto-Size for Guests</button></div>
+        <div class="item-list" id="items"></div>
+      </div>
+      <div class="row" style="margin-bottom:0;">
+        <label for="pickup">3. Preferred Pickup / Event Date</label>
+        <input id="pickup" type="date" value="2026-12-22" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;font-size:14px;">
+      </div>
+    </div>
+    <div class="card summary">
+      <div class="est-box">
+        <div class="est-label">Estimated Catering Range (Sample Rates)</div>
+        <div class="est-price" id="totalPrice">$0</div>
+        <div class="est-note" id="servingsNote">Covers 0 dessert servings · Customizable to final store menu</div>
+      </div>
+      <div id="breakdown"></div>
+      <button class="btn" id="genSummary">Generate Ready-to-Send Inquiry</button>
+      <div class="copy-out" id="summaryOut"></div>
+      <p style="font-size:11px;color:#8a6b64;margin-top:10px;">*Sample unit prices shown for preview; production version uses Sugar Mama's exact menu pricing &amp; routes straight to info@sugarmamasbakeshop.com.</p>
+    </div>
+  </div>
+  <div class="foot">Watermarked interactive proof-of-concept by NovaDev Studio (novadev.works@tutamail.com). No brand affiliation implied.</div>
+</div>
+<script>
+const MENU = [
+  {id:'cupcakes', name:'Assorted Holiday Cupcakes (1 Dozen)', desc:'Serves 12 · Classic & seasonal Austin favorites', price:48, serves:12, qty:2},
+  {id:'cookiebox', name:'Holiday Cookie Box (18 pcs)', desc:'Serves 12–18 · Ideal for client gifts & breakrooms', price:42, serves:15, qty:1},
+  {id:'yalllog', name:"Holiday Y'all Log Centerpiece", desc:'Serves 10–12 · Signature holiday showstopper', price:62, serves:10, qty:0},
+  {id:'xmastree', name:'Sugar Cookie Christmas Tree', desc:'Serves 10–14 · Festive table centerpiece', price:54, serves:12, qty:0},
+  {id:'cake', name:'Custom Tiered Celebration Cake (8")', desc:'Serves 16–20 · Award-winning custom design', price:95, serves:18, qty:0}
+];
+const itemsEl = document.getElementById('items');
+const guestsEl = document.getElementById('guests');
+const guestVal = document.getElementById('guestVal');
+const totalEl = document.getElementById('totalPrice');
+const servEl = document.getElementById('servingsNote');
+const breakEl = document.getElementById('breakdown');
+const outEl = document.getElementById('summaryOut');
+
+function render(){
+  itemsEl.innerHTML = '';
+  let total = 0, serves = 0, lines = '';
+  MENU.forEach((m, idx) => {
+    total += m.qty * m.price;
+    serves += m.qty * m.serves;
+    if(m.qty > 0){
+      lines += `<div class="line"><span>${m.qty}× ${m.name}</span><strong>$${m.qty * m.price}</strong></div>`;
+    }
+    const d = document.createElement('div');
+    d.className = 'item';
+    d.innerHTML = `<div><h4>${m.name}</h4><p>${m.desc} · ~$${m.price}</p></div>
+      <div class="qty"><button onclick="chg(${idx},-1)">-</button><span>${m.qty}</span><button onclick="chg(${idx},1)">+</button></div>`;
+    itemsEl.appendChild(d);
+  });
+  const g = parseInt(guestsEl.value, 10);
+  guestVal.textContent = g + ' Guests';
+  totalEl.textContent = `$${total} – $${Math.round(total * 1.12)}`;
+  const status = serves >= g ? 'Great coverage!' : `Add ~${g - serves} more servings`;
+  servEl.textContent = `Covers ~${serves} servings for ${g} guests (${status})`;
+  breakEl.innerHTML = lines || '<div class="line"><span>Select items to calculate estimate</span><span>$0</span></div>';
+}
+window.chg = (idx, delta) => { MENU[idx].qty = Math.max(0, MENU[idx].qty + delta); render(); };
+document.getElementById('autoFill').onclick = () => {
+  const g = parseInt(guestsEl.value, 10);
+  MENU[0].qty = Math.max(1, Math.ceil((g * 0.65) / 12));
+  MENU[1].qty = Math.max(1, Math.ceil((g * 0.35) / 15));
+  MENU[2].qty = g >= 30 ? 1 : 0;
+  MENU[3].qty = g >= 50 ? 1 : 0;
+  MENU[4].qty = g >= 80 ? 1 : 0;
+  render();
+};
+guestsEl.oninput = render;
+document.getElementById('genSummary').onclick = () => {
+  const chosen = MENU.filter(m => m.qty > 0).map(m => `- ${m.qty}x ${m.name}`).join('\n');
+  const dt = document.getElementById('pickup').value;
+  outEl.style.display = 'block';
+  outEl.textContent = `Hi Sugar Mama's Team!\n\nEvent Date: ${dt} | Guests: ${guestsEl.value}\nEstimated Order:\n${chosen || '(None selected)'}\nEstimated Budget: ${totalEl.textContent}\n\nPlease confirm availability & final invoice link!`;
+};
+render();
+</script>
+</body>
+</html>
