@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NovaDev Visual Studio — 电鸭商业视觉与 AIGC 定制试作作品集</title>
+<style>
+  :root {
+    --bg: #0c0d10;
+    --surface: #15171c;
+    --surface-2: #1c1f26;
+    --border: rgba(255,255,255,0.09);
+    --gold: #d6b372;
+    --gold-soft: rgba(214,179,114,0.14);
+    --jade: #6fa389;
+    --text: #f3f1ec;
+    --muted: #a4a7b0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Noto Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  .hero {
+    padding: 56px 24px 40px;
+    border-bottom: 1px solid var(--border);
+    background: radial-gradient(circle at 18% 0%, rgba(214,179,114,0.12), transparent 48%),
+                radial-gradient(circle at 82% 10%, rgba(111,163,137,0.10), transparent 45%), var(--bg);
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  .badge {
+    display: inline-block; padding: 5px 14px; border-radius: 999px;
+    background: var(--gold-soft); color: var(--gold); font-size: 13px; letter-spacing: 0.06em;
+    border: 1px solid rgba(214,179,114,0.3); margin-bottom: 16px;
+  }
+  h1 { font-size: clamp(26px, 4vw, 40px); font-weight: 700; letter-spacing: 0.02em; margin-bottom: 12px; }
+  .lead { color: var(--muted); max-width: 780px; font-size: 15px; }
+  .nav-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .nav-pills a {
+    text-decoration: none; color: var(--text); background: var(--surface);
+    border: 1px solid var(--border); padding: 9px 18px; border-radius: 10px; font-size: 14px;
+    transition: all 0.2s;
+  }
+  .nav-pills a:hover { border-color: var(--gold); color: var(--gold); }
+  section.case { padding: 56px 24px; border-bottom: 1px solid var(--border); }
+  .case-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 24px; }
+  .case-tag { color: var(--gold); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 6px; }
+  h2 { font-size: clamp(22px, 3vw, 30px); font-weight: 700; }
+  .meta-pill {
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+    padding: 6px 14px; border-radius: 8px; font-size: 13px;
+  }
+  .summary-box {
+    background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--gold);
+    padding: 18px 20px; border-radius: 10px; margin-bottom: 26px; font-size: 14.5px; color: #dddad2;
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .card img { width: 100%; display: block; cursor: zoom-in; object-fit: cover; background: #101216; }
+  .card .cap { padding: 14px 16px; font-size: 13.5px; color: var(--muted); }
+  .card .cap strong { color: var(--text); display: block; margin-bottom: 4px; font-size: 14.5px; }
+  .media-split { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; align-items: start; }
+  .video-card {
+    background: var(--surface); border: 1px solid rgba(214,179,114,0.3); border-radius: 14px; padding: 16px;
+  }
+  .video-card video {
+    width: 100%; max-height: 540px; border-radius: 10px; background: #000; display: block;
+  }
+  .video-meta { margin-top: 10px; font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .copy-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px;
+  }
+  .copy-card h3 { font-size: 16px; color: var(--gold); margin-bottom: 10px; }
+  .copy-card p, .copy-card li { font-size: 14px; color: #dedbd2; margin-bottom: 8px; }
+  .copy-card ul { padding-left: 18px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 13.5px; background: var(--surface); border-radius: 12px; overflow: hidden; }
+  th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { background: var(--surface-2); color: var(--gold); font-weight: 600; }
+  .compliance { color: var(--jade); font-size: 13px; margin-top: 10px; }
+  footer { padding: 40px 24px; text-align: center; color: var(--muted); font-size: 13.5px; }
+  footer a { color: var(--gold); text-decoration: none; }
+  .lightbox {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.9); display: none;
+    align-items: center; justify-content: center; z-index: 9999; padding: 20px; cursor: zoom-out;
+  }
+  .lightbox img { max-width: 96vw; max-height: 94vh; border-radius: 8px; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="badge">NOVADEV VISUAL STUDIO · 电鸭专属试作作品集</div>
+    <h1>AIGC 商业视觉 · 角色锁脸抽卡 · 品牌动效短片</h1>
+    <p class="lead">
+      专为电鸭社区三大高匹配视觉与内容项目原创定制的带水印预览作品集：涵盖北美短剧 NanoBanana 跨镜头人物一致性实测、新中式养生小程序合规广告全案（图文+15s有声竖屏片）、以及上海东方香氛品牌静奢视觉提案（3大片+10s预告片）。确认合作后即可交付无水印高清源文件与成片。
+    </p>
+    <div class="nav-pills">
+      <a href="#0xfxez">01 · 轻养军师（2海报 + 15s竖屏片 + 全案文案）</a>
+      <a href="#djfyqz">02 · 北美短剧抽卡（NanoBanana 4镜头人物一致）</a>
+      <a href="#qzf1ld">03 · For River 献川（3香氛大片 + 10s意境预告）</a>
+    </div>
+  </div>
+</header>
+
+<!-- CASE 1: 0XfxEz -->
+<section class="case" id="0xfxez">
+  <div class="wrap">
+    <div class="case-head">
+      <div>
+        <div class="case-tag">CASE 01 · ELEDUCK #0XfxEz · 微信生态广告初试全案</div>
+        <h2>微信小程序「轻养军师」新中式国风广告策划 + 2图 + 15s 竖屏视频</h2>
+      </div>
+      <div class="meta-pill">按稿计酬 · 完工结 · 严格零疗效/零命理合规</div>
+    </div>
+
+    <div class="summary-box">
+      <strong>核心创意切入：</strong>面向 25+ 都市“想养生又怕麻烦”的上班族，将传统养生降维为「每天 5 分钟，认领专属国风 AI 数字化身，按作息定制温和食养与轻盈拉伸」的轻盈陪伴体验，零门槛引流小程序体验。
+      <div class="compliance">✓ 内容合规自检通过：全案文案、海报及视频旁白 0 疾病治疗/疗效保证表述，0 手相/看相/算命及近义词。</div>
+    </div>
+
+    <div class="media-split">
+      <div class="video-card">
+        <video controls playsinline preload="metadata" poster="0xfxez/poster_01_morning_watermarked.jpg">
+          <source src="0xfxez/qingyang_15s_watermarked.mp4" type="video/mp4">
+          您的浏览器暂不支持 HTML5 视频播放。
+        </video>
+        <div class="video-meta">
+          <span>15秒竖屏广告样片 · 720x1280 · 15.0s</span>
+          <span>H.264 + AAC · 国风配音 + 节奏字幕 + 水印预览</span>
+        </div>
+      </div>
+
+      <div class="copy-card">
+        <h3>① 朋友圈主推文案（晨间共鸣向）</h3>
+        <p><strong>主标题：</strong>别盲目跟风养生，先认领你的专属轻养搭子</p>
+        <p><strong>正文：</strong>早起没精神、下午犯困、睡前刷手机放空不下来？其实不是你不自律，是缺一套贴合自己作息的温和节奏。打开「轻养军师」小程序，免费生成你的国风 AI 数字化身，按日常状态定制每日食养灵感与 5 分钟轻盈拉伸。今天起，把照顾自己变成一件顺手的小事。</p>
+        <p><strong>CTA：</strong>免费生成我的 AI 轻养化身 →</p>
+        <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;">
+        <h3>② 信息流卡片 & Banner 文案</h3>
+        <ul>
+          <li><strong>信息流主标题：</strong>忙了一整天，留 5 分钟给自己好好呼吸</li>
+          <li><strong>Banner 1：</strong>顺时而居 · 你的 24 小时国风轻养搭子｜免费生成专属 AI 数字化身</li>
+          <li><strong>Banner 2：</strong>从一杯温茶到 5 分钟拉伸｜让好状态自然发生</li>
+        </ul>
+        <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;">
+        <h3>③ 15秒视频旁白口播稿</h3>
+        <p>「别再盲目跟风复杂攻略了。打开轻养军师小程序，免费生成国风 AI 数字化身，按作息定制食养灵感与轻盈拉伸。每天五分钟，轻松找回好状态。」</p>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:24px;">
+      <div class="card">
+        <img src="0xfxez/poster_01_morning_watermarked.jpg" alt="轻养军师广告配图1：晨间青瓷茶席" onclick="openLightbox(this.src)">
+        <div class="cap"><strong>广告配图 01｜朋友圈 / 信息流主视觉（9:16）</strong>晨光青瓷茶席与红枣枸杞意象，思源宋体极简新中式排版，零乱码清晰吸睛。</div>
+      </div>
+      <div class="card">
+        <img src="0xfxez/poster_02_routine_watermarked.jpg" alt="轻养军师广告配图2：AI数字化身轻盈拉伸" onclick="openLightbox(this.src)">
+        <div class="cap"><strong>广告配图 02｜AI 数字化身与轻盈练习视觉（9:16）</strong>晨光竹影素雅拉伸场景叠加淡金节律光环，具象化「AI 数字化身每日陪伴」。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE 2: DjfyQz -->
+<section class="case" id="djfyqz">
+  <div class="wrap">
+    <div class="case-head">
+      <div>
+        <div class="case-tag">CASE 02 · ELEDUCK #DjfyQz · 北美海外短剧抽卡实测</div>
+        <h2>NanoBanana 跨场景/跨景别/跨光影 4 镜头人物一致性演示</h2>
+      </div>
+      <div class="meta-pill">角色锚定：Elena Vance · 35mm / 85mm Anamorphic</div>
+    </div>
+
+    <div class="summary-box">
+      <strong>解决海外短剧抽卡最大痛点（人物换脸 &amp; 风格漂移）：</strong>通过 NanoBanana 多参考图锁脸工作流，在同一虚拟主角 <em>Elena Vance</em>（红棕色微卷中长发、绿眸、深翡翠绿真丝风衣、细金月牙吊坠）上连贯输出 4 个不同场景、不同焦段与冷暖布光的影视级镜头，兼顾 16:9 剧集叙事与 9:16 海外短剧封面构图。
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <img src="djfyqz/shot_01_establishing_watermarked.jpg" alt="Shot 01 Establishing" onclick="openLightbox(this.src)">
+        <div class="cap"><strong>Shot 01｜建立镜头（16:9 · 35mm Anamorphic）</strong>洛杉矶雨夜天台蓝调时刻，锚定角色基础造型、发色、风衣质感与悬疑情绪。</div>
+      </div>
+      <div class="card">
+        <img src="djfyqz/shot_02_closeup_watermarked.jpg" alt="Shot 02 Close-Up" onclick="openLightbox(this.src)">
+        <div class="cap"><strong>Shot 02｜情绪特写（16:9 · 85mm Rembrandt Light）</strong>比弗利书房暖色台灯伦勃朗侧光，五官、瞳色、月牙吊坠与领口细节 100% 锁定一致。</div>
+      </div>
+      <div class="card">
+        <img src="djfyqz/shot_03_confrontation_watermarked.jpg" alt="Shot 03 Confrontation" onclick="openLightbox(this.src)">
+        <div class="cap"><strong>Shot 03｜双人对峙中景（16:9 · OTS Thriller Grade）</strong>雨夜酒店大堂钨丝灯与冷雨窗对比，转身微表情自然、构图叙事张力拉满。</div>
+      </div>
+      <div class="card">
+        <img src="djfyqz/shot_04_vertical_poster_watermarked.jpg" alt="Shot 04 Vertical Key Art" onclick="openLightbox(this.src)">
+        <div class="cap"><strong>Shot 04｜北美竖屏短剧主视觉海报（9:16 · Key Art）</strong>预留顶部 25% 与底部 20% 剧名安全区，直视镜头金边轮廓光，即刻可用于投放。</div>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr><th>Shot</th><th>Framing &amp; Lens</th><th>Dramatic Beat</th><th>Consistency Anchors Locked</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Shot 01</td><td>Wide Establishing · 16:9 · 35mm</td><td>Rainy LA rooftop dusk, wax-sealed black envelope</td><td>Base Ref: Auburn wavy hair, green eyes, emerald silk trench, gold crescent pendant</td></tr>
+        <tr><td>Shot 02</td><td>Tight Close-Up · 16:9 · 85mm</td><td>Dim penthouse study, subtle shock reading file</td><td>Ref-locked face, eyes, lapel, pendant under warm Rembrandt key light</td></tr>
+        <tr><td>Shot 03</td><td>Medium OTS Two-Shot · 16:9</td><td>Marble hotel lobby night confrontation</td><td>Ref-locked 3/4 turn &amp; coat drape against rain-streaked glass</td></tr>
+        <tr><td>Shot 04</td><td>Vertical Key Art · 9:16</td><td>Direct-to-lens short-drama poster frame</td><td>Ref-locked hero portrait with rain bokeh &amp; title-safe negative space</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- CASE 3: qzf1LD -->
+<section class="case" id="qzf1ld">
+  <div class="wrap">
+    <div class="case-head">
+      <div>
+        <div class="case-tag">CASE 03 · ELEDUCK #qzf1LD · 品牌视觉提案</div>
+        <h2>For River 献川 — 东方天然植物香氛 3 组静奢大片 + 10s 意境预告片</h2>
+      </div>
+      <div class="meta-pill">品牌语汇：水 · 石 · 烟 · 光 · 器</div>
+    </div>
+
+    <div class="summary-box">
+      <strong>提案方向：</strong>紧扣献川「在忙碌、焦虑与喧嚣之中，为人留出一个重新安静下来的片刻」的品牌内核，以克制的东方侘寂空间与天然植萃材质（玄武岩、墨水微澜、雪松树皮、扁柏叶、粗粝石灰岩、亚麻素纱）打造品牌 KV、小红书主图与空间情绪预告片。
+    </div>
+
+    <div class="video-card" style="margin-bottom:24px;">
+      <video controls playsinline preload="metadata" poster="qzf1ld/visual_01_incense_watermarked.jpg">
+        <source src="qzf1ld/for_river_10s_watermarked.mp4" type="video/mp4">
+        您的浏览器暂不支持 HTML5 视频播放。
+      </video>
+      <div class="video-meta">
+        <span>10秒东方静奢意境预告片 · 1280x720 · 10.5s</span>
+        <span>H.264 + AAC · 舒缓呼吸感推进运镜 + 诗意旁白</span>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <img src="qzf1ld/visual_01_incense_watermarked.jpg" alt="For River 静水玄石线香大片" onclick="openLightbox(this.src)">
+        <div class="cap"><strong>视觉 01｜静水玄石 · 线香主视觉（16:9）</strong>玄武岩香插立于墨色微澜之上，银白青烟迎晨光斜束，呼应「献川 / For River」。</div>
+      </div>
+      <div class="card">
+        <img src="qzf1ld/visual_02_vessel_watermarked.jpg" alt="For River 植萃烟珀香氛器皿" onclick="openLightbox(this.src)">
+        <div class="cap"><strong>视觉 02｜植萃烟珀 · 器皿与原料大片（4:5）</strong>烟熏琥珀瓶身与雪松皮、扁柏叶、湿润河石共生，适配小红书与电商主图。</div>
+      </div>
+      <div class="card">
+        <img src="qzf1ld/visual_03_sanctuary_watermarked.jpg" alt="For River 暮色静室空间大片" onclick="openLightbox(this.src)">
+        <div class="cap"><strong>视觉 03｜暮色静室 · 情绪与空间 KV（16:9）</strong>暮光穿纱洒在胡桃木茶席与微燃线香，诠释喧嚣都市中的安静片刻。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>NovaDev Visual Studio · 所有展示图文与视频均含预览水印，确认试单或项目合作后即刻交付无水印高清原图与成片。</p>
+    <p style="margin-top:6px;">商务与试单联系：<a href="mailto:novadev.works@tutamail.com">novadev.works@tutamail.com</a></p>
+  </div>
+</footer>
+
+<div class="lightbox" id="lb" onclick="this.style.display='none'">
+  <img id="lb-img" src="" alt="Preview">
+</div>
+<script>
+function openLightbox(src) {
+  document.getElementById('lb-img').src = src;
+  document.getElementById('lb').style.display = 'flex';
+}
+</script>
+</body>
+</html>
